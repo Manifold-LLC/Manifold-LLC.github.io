@@ -4,6 +4,10 @@ Notable changes to manifold-llc.com. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Changed (animated header logo)
+- The header now shows the official lockup (wave symbol and MANIFOLD in Audiowide) in place of the mark and the serif "Manifold LLC". It animates once on load, matching the brand animation: the symbol sweeps in, the letters fade in one at a time, and a steel-blue light passes along the word. It ends on the still lockup, and visitors who ask for reduced motion see the still lockup at once. Vector and CSS only, no script and no image file. The lockup is slightly smaller between 761 and 1000 pixels wide so the navigation wraps no earlier than before. Same change on `404.html`.
+- Added `brand/logo/` (the lockup as navy and white SVGs with the word outlined, plus the header snippet) and `scripts/lockup.py`, which draws them.
+
 ### Changed (mesh drawings for agents)
 - `mesh_kit.py` moved into `brand/mesh/` so the folder stands alone, and became a command-line tool: any design redrawn in any colour, line weight, size, angle, crop or left-to-right fade, plus a raw-geometry export. Each SVG now records its settings and labels every grid line with its depth. Added `brand/mesh/AGENTS.md` and `mesh-geometry.json`. The drawings themselves are unchanged.
 

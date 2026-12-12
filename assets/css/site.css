@@ -39,6 +39,9 @@
   --accent-tint: #e6ebf2;
   --ok: #2d5a3a;
   --warn: #8a3b1f;
+  --logo: #142133;
+  --logo-soft: #c2c6ca;
+  --logo-glint: #466081;
 
   --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -167,6 +170,39 @@ button, input, textarea { font: inherit; color: inherit; }
   margin-left: 0.55rem;
   vertical-align: 0.15em;
 }
+/* Header lockup (brand/logo, drawn by scripts/lockup.py). On load the symbol sweeps
+   in, the letters follow one at a time, and a light passes along the word once.
+   The resting state is the full lockup, so reduced motion and print just show it. */
+.brand.lockup, .brand.lockup:hover { gap: 0; font-size: 1.2rem; color: var(--logo); }
+.brand.lockup svg { width: auto; height: 1em; }
+.brand.lockup path { fill: currentColor; }
+.brand .lk-word { margin-left: 0.403em; }
+@media (min-width: 761px) and (max-width: 1000px) { .brand.lockup { font-size: 1rem; } }
+@media (min-width: 761px) and (max-width: 860px) { .brand.lockup { font-size: 0.9rem; } .site-header .wrap { column-gap: 1.5rem; } }
+.brand .lk-mark {
+  -webkit-mask-image: linear-gradient(90deg, #000 44%, transparent 54%);
+  mask-image: linear-gradient(90deg, #000 44%, transparent 54%);
+  -webkit-mask-size: 250% 100%;
+  mask-size: 250% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  animation: lk-sweep 0.5s cubic-bezier(0.3, 0.6, 0.4, 1) 0.1s backwards;
+}
+.brand .lk-mark path { animation: lk-glint 0.4s ease-in-out 1.6s; }
+.brand .lk-word path { animation: lk-in 0.4s ease-out backwards, lk-glint 0.3s ease-in-out; }
+.brand .lk-word path:nth-child(1) { animation-delay: 0.6s, 1.75s; }
+.brand .lk-word path:nth-child(2) { animation-delay: 0.665s, 1.795s; }
+.brand .lk-word path:nth-child(3) { animation-delay: 0.73s, 1.84s; }
+.brand .lk-word path:nth-child(4) { animation-delay: 0.795s, 1.885s; }
+.brand .lk-word path:nth-child(5) { animation-delay: 0.86s, 1.93s; }
+.brand .lk-word path:nth-child(6) { animation-delay: 0.925s, 1.975s; }
+.brand .lk-word path:nth-child(7) { animation-delay: 0.99s, 2.02s; }
+.brand .lk-word path:nth-child(8) { animation-delay: 1.055s, 2.065s; }
+@keyframes lk-sweep { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } }
+@keyframes lk-in { 0% { opacity: 0; fill: var(--logo-soft); } 45% { opacity: 1; fill: var(--logo-soft); } }
+@keyframes lk-glint { 50% { fill: var(--logo-glint); } }
 .site-nav {
   display: flex;
   align-items: center;
