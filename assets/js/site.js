@@ -11,7 +11,6 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
   var root = document.documentElement;
   var motion = !reducedMotion && "IntersectionObserver" in window;
 
@@ -31,34 +30,11 @@
     groups.forEach(function (g) { if (!g.classList.contains("in")) io.observe(g); });
   }
 
-  // A statement fills in word by word as it is read. The words are wrapped here, so
-  // without JavaScript, or with reduced motion, it is ordinary text.
-  var statements = !motion ? [] : [].slice.call(document.querySelectorAll("[data-words]")).map(function (el) {
-    var words = [];
-    [].forEach.call(el.querySelectorAll("p"), function (p) {
-      var parts = p.textContent.split(/\s+/).filter(Boolean);
-      p.textContent = "";
-      parts.forEach(function (w, i) {
-        var span = document.createElement("span");
-        span.className = "w"; span.textContent = w;
-        p.appendChild(span);
-        if (i < parts.length - 1) p.appendChild(document.createTextNode(" "));
-        words.push(span);
-      });
-    });
-    el.classList.add("is-split");
-    return { el: el, words: words, shown: 0 };
-  });
-
-  // Things that follow the scroll position: the header's colours over a dark band, the
-  // marker under the current section's link, dark bands widening to the full width as
-  // they arrive, and the statements above.
+  // The marker under the link for the section on screen follows the scroll position.
   var header = document.querySelector(".site-header"), nav = document.querySelector(".site-nav");
-  var darks = [].slice.call(document.querySelectorAll("[data-dark]"));
-  var bands = motion ? [].slice.call(document.querySelectorAll("[data-expand]")) : [];
   var links = nav ? [].slice.call(nav.querySelectorAll('a[href^="#"]')) : [];
   var targets = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
-  var marker = null, current = -2, onDark = null, ticking = false;
+  var marker = null, current = -2, ticking = false;
   if (nav && links.length) {
     marker = document.createElement("span");
     marker.className = "nav-ind"; marker.setAttribute("aria-hidden", "true");
@@ -76,28 +52,9 @@
   }
   function follow() {
     ticking = false;
-    var vh = window.innerHeight || root.clientHeight, hh = header ? header.offsetHeight : 0;
-    var dark = darks.some(function (el) { var r = el.getBoundingClientRect(); return r.top <= hh * 0.5 && r.bottom > hh * 0.5; });
-    if (header && dark !== onDark) {
-      // Switch every colour in the header in one frame; a staggered fade here looks like a glitch.
-      onDark = dark;
-      header.classList.add("is-switching"); header.classList.toggle("on-dark", dark);
-      requestAnimationFrame(function () { requestAnimationFrame(function () { header.classList.remove("is-switching"); }); });
-    }
-    var cur = -1;
+    var vh = window.innerHeight || root.clientHeight, cur = -1;
     targets.forEach(function (t, k) { if (t && t.getBoundingClientRect().top <= vh * 0.4) cur = k; });
     if (cur !== current) { current = cur; place(cur); }
-    bands.forEach(function (el) {
-      var r = el.getBoundingClientRect(), e = clamp((vh - r.top) / (vh * 0.85), 0, 1);
-      if (e < 1 && r.bottom > 0) { el.style.setProperty("--enter", e.toFixed(4)); el.classList.add("is-entering"); }
-      else if (el.classList.contains("is-entering")) { el.classList.remove("is-entering"); el.style.removeProperty("--enter"); }
-    });
-    statements.forEach(function (st) {
-      var r = st.el.getBoundingClientRect(), n = Math.round(clamp((vh * 0.86 - r.top) / (r.height + vh * 0.34), 0, 1) * st.words.length);
-      if (n === st.shown) return;
-      st.words.forEach(function (w, i) { w.classList.toggle("on", i < n); });
-      st.shown = n;
-    });
   }
   function request() { if (!ticking) { ticking = true; requestAnimationFrame(follow); } }
   function measure() { if (header) root.style.setProperty("--header-h", header.offsetHeight + "px"); current = -2; request(); }

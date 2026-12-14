@@ -290,14 +290,6 @@ html.has-casenote { overflow: hidden; }
 .site-nav .nav-cta:hover { background: var(--accent-deep); color: #fff; }
 .site-nav .nav-cta { transition: background-color 0.2s ease, transform 0.15s ease-out; }
 .site-nav .nav-cta:active { transform: scale(0.97); }
-/* Over a dark band the header goes dark with it, all at once. */
-.site-header.on-dark { background: rgba(20, 33, 51, 0.8); }
-.site-header.on-dark .brand.lockup, .site-header.on-dark .brand.lockup:hover { color: #fff; }
-.site-header.on-dark .site-nav a { color: var(--night-text-2); }
-.site-header.on-dark .site-nav a:hover, .site-header.on-dark .site-nav a[aria-current] { color: #fff; }
-.site-header.on-dark .site-nav .nav-cta, .site-header.on-dark .site-nav .nav-cta:hover { background: #fff; color: var(--night); }
-.site-header.on-dark .nav-ind { background: #fff; }
-.site-header.is-switching, .site-header.is-switching * { transition: none !important; }
 
 @media (max-width: 760px) {
   .site-header .wrap { min-height: 0; padding-bottom: 0.4rem; }
@@ -377,15 +369,6 @@ html.has-casenote { overflow: hidden; }
 .hero-figure canvas { border-radius: 4px; cursor: grab; outline-offset: 4px; touch-action: pan-y; }
 .hero-figure canvas.is-dragging { cursor: grabbing; }
 .hero-figure canvas:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-.hero-figure figcaption { margin-top: 0.9rem; font-size: 0.98rem; line-height: 1.5; }
-.more { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--accent); font-weight: 500; text-decoration: none; }
-.more::after {
-  content: ""; width: 0.5em; height: 0.5em; margin-top: -0.25em;
-  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
-  transform: rotate(45deg); transition: transform 0.25s cubic-bezier(0.32, 0.72, 0, 1);
-}
-.more:hover { color: var(--accent-deep); }
-.more:hover::after { transform: translateY(3px) rotate(45deg); }
 
 /* The headline arrives first, a word at a time, and holds for a moment; the rest follows. */
 @keyframes word { from { opacity: 0; transform: translateY(0.45em); } }
@@ -448,8 +431,6 @@ html.has-casenote { overflow: hidden; }
   line-height: 1.5;
   color: var(--text-3);
 }
-/* A dark band arrives as a rounded panel and widens to the full width (site.js sets --enter from 0 to 1). */
-[data-expand].is-entering { clip-path: inset(0 calc((1 - var(--enter, 1)) * 4.5vw) round calc((1 - var(--enter, 1)) * 2.75rem)); }
 .section.dark .section-head h2 { color: #fff; }
 .section.dark .section-head .intro { color: var(--night-text-2); }
 
@@ -614,11 +595,9 @@ html.has-casenote { overflow: hidden; }
   text-wrap: pretty;
 }
 .statement p:last-child { margin-bottom: 0; }
-/* With JavaScript the words start pale and fill in as the block is scrolled through. */
-.statement.is-split .w { color: #c9c9cf; transition: color 0.45s ease; }
-.statement.is-split .w.on { color: var(--text); }
 .prose p { color: var(--text-2); font-size: 1.0625rem; }
 .prose h3 { font-size: 1.3rem; letter-spacing: -0.01em; margin: 2.5rem 0 0.6rem; }
+.prose h3:first-child { margin-top: 0; }
 .datatable { background: var(--bg); border-radius: var(--radius); padding: 0.4rem clamp(1.25rem, 2.4vw, 1.75rem); font-size: 0.95rem; }
 .datatable > div {
   display: grid;
@@ -754,30 +733,26 @@ html.has-casenote { overflow: hidden; }
 
 /* ---------- Why the name Manifold? ----------
    Without JavaScript, with reduced motion, or on a very short screen this is a plain
-   dark band: the steps in a list beside the drawing. Otherwise manifold.js adds
-   .is-live: the band is taller than the screen, its content pins, and the drawing and
-   the step on show follow how far the visitor has scrolled through it. */
-.story { position: relative; background: var(--night); color: var(--night-text); padding: var(--section-y) 0; scroll-margin-top: -5rem; }
+   section: the steps in a list beside the drawing. Otherwise manifold.js adds
+   .is-live: the section is taller than the screen, its content pins, and the drawing
+   and the step on show follow how far the visitor has scrolled through it. */
+.story { position: relative; padding: var(--section-y) 0; --step: 60vh; }
+.story.is-paged { --step: 100vh; }
+@supports (height: 1svh) { .story { --step: 60svh; } .story.is-paged { --step: 100svh; } }
 .story-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
 .story-steps { list-style: none; display: grid; gap: clamp(2.25rem, 4vw, 3.25rem); }
-.story-step h2, .story-step h3 { color: #fff; line-height: 1.08; letter-spacing: -0.018em; text-wrap: balance; }
+.story-step h2, .story-step h3 { line-height: 1.08; letter-spacing: -0.018em; text-wrap: balance; }
 .story-step h2 { font-size: clamp(2.1rem, 4.2vw, 3.4rem); margin-bottom: 1.1rem; }
 .story-step h3 { font-size: clamp(1.4rem, 2.2vw, 1.75rem); margin-bottom: 0.7rem; }
-.story-step p { color: var(--night-text-2); font-size: clamp(1.05rem, 1.35vw, 1.2rem); line-height: 1.55; margin: 0; max-width: 31em; }
-.story-step a { color: #fff; font-weight: 500; }
-.story-step a:hover { color: #fff; text-decoration-thickness: 2px; }
+.story-step p { color: var(--text-2); font-size: clamp(1.05rem, 1.35vw, 1.2rem); line-height: 1.55; margin: 0; max-width: 31em; }
+.story-step a { color: var(--accent); font-weight: 500; }
+.story-step a:hover { color: var(--accent-deep); }
 .story-figure { margin: 0; position: sticky; top: 6rem; }
 .story-figure img { width: 100%; height: auto; }
-/* The drawing fades out toward the edge of its frame, so a close-up has no hard border. */
-.story canvas {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-}
 .story-foot { display: none; }
+.story-probe { position: fixed; top: 0; left: 0; width: 0; height: 100vh; height: 100svh; visibility: hidden; pointer-events: none; }
 
-.story.is-live { padding: 0; height: 450vh; height: calc(100svh + 350svh); }
+.story.is-live { padding: 0; height: calc(100vh + 5 * var(--step)); height: calc(100svh + 5 * var(--step)); }
 .story.is-live .story-pin {
   position: sticky; top: 0;
   height: 100vh; height: 100svh;
@@ -791,26 +766,34 @@ html.has-casenote { overflow: hidden; }
 .story.is-live .story-step {
   position: absolute; inset: 0;
   display: flex; flex-direction: column; justify-content: center;
-  opacity: 0; transform: translateY(2.75rem); pointer-events: none;
-  transition: opacity 0.3s ease, transform 0.6s cubic-bezier(0.32, 0.72, 0, 1);
+  opacity: 0; transform: translateY(1.5rem); pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.45s cubic-bezier(0.32, 0.72, 0, 1);
 }
 /* Steps leave the way the page is moving and arrive from the other side. */
-.story.is-live .story-step.is-before { transform: translateY(-2.75rem); }
-.story.is-live .story-step.is-active { opacity: 1; transform: none; pointer-events: auto; transition: opacity 0.5s ease 0.14s, transform 0.7s cubic-bezier(0.32, 0.72, 0, 1) 0.14s; }
+.story.is-live .story-step.is-before { transform: translateY(-1.5rem); }
+.story.is-live .story-step.is-active { opacity: 1; transform: none; pointer-events: auto; transition: opacity 0.4s ease 0.1s, transform 0.55s cubic-bezier(0.32, 0.72, 0, 1) 0.1s; }
 .story.is-live .story-step h3 { font-size: clamp(2.1rem, 4.2vw, 3.4rem); margin-bottom: 1.1rem; }
 .story.is-live .story-figure { position: static; display: flex; align-items: center; justify-content: center; min-height: 0; }
 .story.is-live .manifold-stage { width: min(100%, calc((100svh - var(--header-h, 3.6rem) - 7rem) * 760 / 620)); }
+/* The drawing fades into the page toward the edge of its frame, so a close-up has no hard border. */
+.story.is-live .manifold-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 1.75rem 1.1rem var(--bg); }
 .story.is-live .story-foot { display: block; position: absolute; left: 0; right: 0; bottom: 1.6rem; }
 .story-foot .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 .story-dots { display: flex; gap: 0.4rem; }
-.story-dots span { width: 1.75rem; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.2); transition: background-color 0.4s ease; }
-.story-dots span.is-past { background: rgba(255, 255, 255, 0.45); }
-.story-dots span.is-on { background: #fff; }
-.story-skip { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; font-weight: 500; color: var(--night-text-2); text-decoration: none; }
+.story-dots span { width: 1.75rem; height: 3px; border-radius: 3px; background: var(--line-soft); transition: background-color 0.4s ease; }
+.story-dots span.is-past { background: var(--line-strong); }
+.story-dots span.is-on { background: var(--text); }
+.story-skip { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; font-weight: 500; color: var(--text-3); text-decoration: none; }
 .story-skip::after { content: ""; width: 0.45em; height: 0.45em; margin-top: -0.25em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
-.story-skip:hover { color: #fff; }
+.story-skip:hover { color: var(--text); }
+/* On a touch screen (.is-paged) the lesson turns like pages. While it is pinned
+   (manifold.js puts story-pinned on <html>), the browser's own up-and-down scrolling is
+   switched off over it and over the header, and the script moves it one step for each
+   swipe. The steps sit a full screen apart there, so a hard flick into the lesson has
+   room to run out behind the pinned block without carrying the page past it. */
+html.story-pinned .story, html.story-pinned .story-pin { touch-action: none; touch-action: pinch-zoom; }
+html.story-pinned .site-header, html.story-pinned .site-nav { touch-action: none; touch-action: pan-x pinch-zoom; }
 @media (max-width: 860px) {
-  .story { scroll-margin-top: -7rem; }
   .story-grid { grid-template-columns: 1fr; }
   .story-figure { position: static; order: -1; max-width: 30rem; }
   .story.is-live .story-grid { grid-template-rows: minmax(0, 42%) minmax(0, 1fr); gap: 0.75rem; padding-bottom: 3.5rem; }
@@ -833,16 +816,14 @@ html.has-casenote { overflow: hidden; }
   .rv [data-reveal] > * { opacity: 1 !important; transform: none !important; }
   .site *, .site *::before, .site *::after { animation: none !important; transition: none !important; }
   .section, .section.alt, .section.dark, .story { padding: 1.5rem 0; background: #fff; color: #000; }
-  .section.dark .section-head h2, .approach h3, .story-step h2, .story-step h3 { color: #000; }
-  .approach p, .section.dark .section-head .intro, .story-step p { color: #333; }
+  .section.dark .section-head h2, .approach h3 { color: #000; }
+  .approach p, .section.dark .section-head .intro { color: #333; }
   .story.is-live { height: auto; }
   .story.is-live .story-pin { position: static; height: auto; padding-top: 0; display: block; overflow: visible; }
   .story.is-live .story-grid { padding-bottom: 0; }
   .story.is-live .story-steps, .story.is-live .story-step { position: static; display: block; opacity: 1; transform: none; }
   .story.is-live .story-step { margin-bottom: 1rem; }
-  .story-figure, .story.is-live .story-foot, .nav-ind { display: none !important; }
-  [data-expand].is-entering { clip-path: none; }
-  .statement.is-split .w { color: #000; }
+  .story-figure, .story.is-live .story-foot, .story-probe, .nav-ind { display: none !important; }
   a { text-decoration: none; color: inherit; }
   h2, h3, .section-head { break-after: avoid; }
   .cap, .approach li, .work, .datatable > div, .contact-aside .note, .person { break-inside: avoid; }
