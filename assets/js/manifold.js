@@ -9,7 +9,7 @@
   if (!stage || !img || !caption) return;
 
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var ink = "#16181d", accent = "#1e3a5f", warn = "#8a3b1f", tint = "rgba(30,58,95,0.10)", paper = "#f6f4ee";
+  var ink = "#16181d", accent = "#1e3a5f", warn = "#8a3b1f", tint = "rgba(30,58,95,0.10)", paper = "#ffffff"; // the page colour behind the drawing, for label halos
 
   // The same surface as scripts/surface.py, so the still drawing and the live one agree.
   function z(u, v) { return 0.70 * Math.sin(1.15 * u) * Math.cos(0.85 * v) + 0.20 * Math.sin(2.1 * u + 0.7 * v) - 0.10 * u * v; }

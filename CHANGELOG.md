@@ -4,6 +4,13 @@ Notable changes to manifold-llc.com. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Changed (cleaner, quieter design)
+- The front page and the 404 page were restyled after a cleaner, product-site look. Headings are now IBM Plex Sans, semibold and tightly set, in place of the serif. Pages are white with light-grey sections and one dark navy band (How we work). Cards and expanding rows are rounded panels in place of boxes drawn with lines. The monospace capital labels are gone.
+- Labels that repeated the heading below them were removed: the numbered section labels ("02 Selected work" above "Selected work") and "Principal" above each founder under "Principals". The capability rows lost their numbers too.
+- Clearer order of importance: a larger headline that runs across the page, larger buttons, a filled "Capability statement" button in the header, and more room between and inside sections.
+- Things now arrive in turn instead of all at once. On load the headline comes in first and holds for a moment, then the paragraph, buttons, drawing and facts. Each section fades up as it scrolls into view, one item after another. The small work drawings play once as their card appears, where before they pulsed without stopping. Visitors who ask for reduced motion, and browsers without JavaScript, see everything at once.
+- Apart from those labels, no words were changed. The capability statement, the overview and their PDFs are unchanged: the print pages render pixel for pixel as before.
+
 ### Changed (animated header logo)
 - The header now shows the official lockup (wave symbol and MANIFOLD in Audiowide) in place of the mark and the serif "Manifold LLC". It animates once on load, matching the brand animation: the symbol sweeps in, the letters fade in one at a time, and a steel-blue light passes along the word. It ends on the still lockup, and visitors who ask for reduced motion see the still lockup at once. Vector and CSS only, no script and no image file. The lockup is slightly smaller between 761 and 1000 pixels wide so the navigation wraps no earlier than before. Same change on `404.html`.
 - Added `brand/logo/` (the lockup as navy and white SVGs with the word outlined, plus the header snippet) and `scripts/lockup.py`, which draws them.

@@ -10,6 +10,22 @@
   // so a refresh returns to the top instead of the last section visited.
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Sections fade up as they come into view, one item after another (see "Things that
+  // arrive" in site.css). Groups already on screen are shown at once, in the same frame,
+  // so nothing that was visible blinks out. No JavaScript or reduced motion: no effect.
+  if (!reducedMotion && "IntersectionObserver" in window) {
+    var groups = [].slice.call(document.querySelectorAll("[data-reveal]"));
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    groups.forEach(function (g) { if (g.getBoundingClientRect().top < vh * 0.92) g.classList.add("in"); });
+    document.documentElement.classList.add("rv");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    groups.forEach(function (g) { if (!g.classList.contains("in")) io.observe(g); });
+  }
   document.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
     if (!a) return;
