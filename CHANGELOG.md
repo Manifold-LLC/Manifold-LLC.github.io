@@ -4,6 +4,13 @@ Notable changes to manifold-llc.com. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added (a picture for every piece of work)
+- Each card under Selected work opens with a picture. FastSAR has its radar image of the Panama Canal's Pacific entrance, which forms from left to right, holds and starts again, with its credit on it.
+- The other five have a small moving drawing in the site's own line and colours. Re-finding ships: a track stops reporting, a satellite pass sees several unidentified ships, and one is linked back. The vessel model: a track on a map grid and a shaded forecast that spreads and splits. Generative AI for CUI: a question answered from marked passages in documents, inside a boundary marked "controlled network". Geospatial foundation models: one overhead scene read for buildings, roads and water, then all three. Acquisition: three proposals scored against technical, past performance, schedule and cost, and one outlined.
+- The drawings are illustrations of the idea. None shows data or results from the work, and no numbers appear in them.
+- A case note opens with the same drawing, larger. The FastSAR note keeps its full image.
+- A drawing moves only while it is on screen. With reduced motion each is a still picture. Without JavaScript the five drawings are left out and the photograph stays.
+
 ### Fixed (the lesson on phones)
 - On iPhones the lesson stayed on its first step while the page scrolled behind it, unless each swipe was made slowly from a standstill. The phone version took each swipe over from the browser, and Safari on iOS does not let a page do that while a flick is still gliding.
 - On touch screens the lesson is now a row that is swiped sideways: the drawing, with the text for one step under it. One swipe is one step, however hard, and it is the browser's own paging that enforces it. A swipe anywhere on the lesson works, on the drawing as well as the text, and the drawing turns with the finger. Two arrow buttons under the drawing do the same, beside the progress marks.

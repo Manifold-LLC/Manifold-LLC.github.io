@@ -16,4 +16,5 @@ No stock photography, icon fonts, template code or third-party JavaScript remain
 
 ## Photographs
 - `assets/img/principal-left.jpg` and `assets/img/principal-right.jpg` are crops of the founders' photograph supplied by Manifold LLC for the previous site. All rights reserved by Manifold LLC.
+- `assets/img/fastsar-card.jpg` is a 16:9 cut of `assets/img/fastsar-panama.jpg`, resized, for the FastSAR card; the same source, licenses and credit apply, and the credit is printed on it.
 - `assets/img/fastsar-panama.jpg` is a radar image of the Panama Canal's Pacific entrance formed by FastSAR, copied from `docs/images/hero_panama.jpg` in the FastSAR repository (https://github.com/saulpingerman/FastSAR, MIT License, copyright 2026 Paul Singerman). The radar data is from Umbra's Open Data Program (spotlight collection of 2023-07-18), copyright 2023 Umbra Lab, Inc., released under CC BY 4.0. The credit is printed under the image in the FastSAR case note.
