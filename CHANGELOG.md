@@ -12,6 +12,7 @@ Notable changes to manifold-llc.com. The format follows [Keep a Changelog](https
 - The About Manifold statement is plain text that fades in with the rest of its section; its words no longer fill in one by one.
 - The hero drawing is picked up only by a sideways drag. A thumb scrolling down the page over it no longer stops it or nudges it.
 - A link that jumps to another section passes the lesson without running it.
+- The label "Grab the surface and turn it" over the hero drawing is gone. On phones and narrow windows, where the page is one column, the hero no longer carries its own drawing: the lesson, which shows the same surface, follows straight after. On wider screens the drawing stays beside the headline and can still be turned.
 - The capability statement and the overview are unchanged.
 
 ### Changed (motion, and the lesson told by scrolling)

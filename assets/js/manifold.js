@@ -215,10 +215,6 @@
     canvas.setAttribute("role", "img");
     canvas.setAttribute("tabindex", "0");
     canvas.setAttribute("aria-label", "Wire-grid drawing of a curved surface. Drag to turn it, or use the arrow keys.");
-    var hint = document.createElement("p");
-    hint.className = "manifold-hint";
-    hint.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 0 1 9.4-3.9M13.5 8a5.5 5.5 0 0 1-9.4 3.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M12.3 1.6v2.8H9.5M3.7 14.4v-2.8h2.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Grab the surface and turn it</span>';
-    fig.insertBefore(hint, stage);
 
     var EMIN = 0.25, EMAX = 1.5, GIVE = 0.3;
     var A0 = CAM[0].a, E0 = CAM[0].e;
@@ -254,7 +250,7 @@
       if (busy && visible) kick();
     }
     function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
-    function take() { if (!touched) { touched = true; hint.classList.add("is-done"); } }
+    function take() { touched = true; }
 
     canvas.addEventListener("pointerdown", function (e) {
       if (e.button) return;
