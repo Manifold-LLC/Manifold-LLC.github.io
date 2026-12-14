@@ -49,7 +49,7 @@
     { a: 0.22, e: 0.70, z: 1.0, f: PZ }
   ];
 
-  var TH = { paper: "#ffffff", fill0: [255, 255, 255], fill1: [222, 229, 239], line: [22, 24, 29], near: 0.92, far: 0.34, ink: "#16181d", accent: "#1e3a5f", warn: "#a8481f", tint: "rgba(30,58,95,0.12)" };
+  var TH = { paper: "#ffffff", fill0: [255, 255, 255], fill1: [222, 229, 239], line: [20, 33, 51], near: 0.92, far: 0.34, ink: "#142133", accent: "#1d4b8b", warn: "#a8481f", tint: "rgba(29,75,139,0.12)" };
   var LABEL = "600 12.5px 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif";
 
   function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }

@@ -45,7 +45,7 @@ def build(W, H, n_u, n_v, steps, stroke, stroke_min, umin=-2.4, umax=2.4, vmin=-
 if __name__ == "__main__":
     kind = sys.argv[1]
     if kind == "hero":
-        print(build(760, 620, 22, 15, 44, 1.15, 0.5, margin=0.01))
+        print(build(760, 620, 22, 15, 44, 1.15, 0.5, color="#142133", margin=0.01))
     elif kind == "mark":
         print(build(64, 64, 5, 4, 20, 3.2, 2.4, umin=-2.0, umax=2.0, vmin=-1.6, vmax=1.6, margin=0.08, opmin=0.55))
     elif kind == "og":

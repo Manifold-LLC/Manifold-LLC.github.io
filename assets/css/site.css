@@ -53,9 +53,11 @@
   --line-soft: #e8e8ed;
   --line-strong: #a1a1a6;
   --focus: #2f6fd6;
-  --night: #142133;
-  --night-text: #f5f5f7;
-  --night-text-2: #a9b1bf;
+  --brand: #142133;
+  --brand-hover: #24374f;
+  --brand-tint: #e6ebf2;
+  --link: #1d4b8b;
+  --field: #86868b;
   --radius: 20px;
 
   --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
@@ -214,9 +216,13 @@ body.site > main { flex: 1 0 auto; }
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
-  color: var(--accent);
+  color: var(--text-3);
 }
 .site :focus-visible { outline-color: var(--focus); border-radius: 4px; }
+/* One navy, the logo's (--brand), and only on things that can be pressed. Text links are
+   that navy lifted until it reads as a link (--link). Nothing else on the page is blue. */
+.site ::selection { background: var(--brand); color: #fff; }
+:where(.site) a:hover { color: var(--link); }
 html.has-casenote { overflow: hidden; }
 
 /* Things that arrive as the page loads or scrolls. Without JavaScript, or with
@@ -271,7 +277,7 @@ html.has-casenote { overflow: hidden; }
 /* A short bar under the link for the section on screen. It slides between links. */
 .nav-ind {
   position: absolute; left: 0; top: 0; width: 100px; height: 2px; border-radius: 2px;
-  background: var(--accent);
+  background: var(--brand);
   transform-origin: 0 0;
   opacity: 0;
   transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.2s ease;
@@ -280,14 +286,14 @@ html.has-casenote { overflow: hidden; }
 .nav-ind.is-on { opacity: 1; }
 .site-nav .nav-cta {
   margin-left: 0.4rem;
-  background: var(--accent);
+  background: var(--brand);
   color: #fff;
   border-radius: 999px;
   padding: 0.42rem 0.95rem;
   font-weight: 500;
   transition: background-color 0.2s ease;
 }
-.site-nav .nav-cta:hover { background: var(--accent-deep); color: #fff; }
+.site-nav .nav-cta:hover { background: var(--brand-hover); color: #fff; }
 .site-nav .nav-cta { transition: background-color 0.2s ease, transform 0.15s ease-out; }
 .site-nav .nav-cta:active { transform: scale(0.97); }
 
@@ -327,10 +333,10 @@ html.has-casenote { overflow: hidden; }
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease-out;
 }
 .btn-lg { font-size: 1.0625rem; padding: 1rem 1.8rem; }
-.btn-primary { background: var(--accent); color: #fff; }
-.btn-primary:hover { background: var(--accent-deep); color: #fff; }
-.btn-ghost { background: transparent; color: var(--accent); border-color: var(--accent); }
-.btn-ghost:hover { background: var(--accent); color: #fff; }
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-primary:hover { background: var(--brand-hover); color: #fff; }
+.btn-ghost { background: transparent; color: var(--brand); border-color: var(--brand); }
+.btn-ghost:hover { background: var(--brand); color: #fff; }
 .btn:active { transform: scale(0.97); }
 .btn:disabled { opacity: 0.6; cursor: default; }
 
@@ -408,7 +414,7 @@ html.has-casenote { overflow: hidden; }
 .facts > div:nth-child(4) { animation-delay: 1.54s; }
 .facts dt { font-size: 0.82rem; font-weight: 500; color: var(--text-3); margin-bottom: 0.3rem; }
 .facts dd { margin: 0; font-size: 1.02rem; font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; }
-.facts dd a { color: var(--accent); text-decoration: none; }
+.facts dd a { color: var(--link); text-decoration: none; }
 .facts dd a:hover { text-decoration: underline; }
 @media (max-width: 760px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 400px) { .facts { grid-template-columns: 1fr; } }
@@ -419,7 +425,6 @@ html.has-casenote { overflow: hidden; }
   padding-bottom: var(--section-y);
 }
 .section.alt { background: var(--bg-alt); }
-.section.dark { background: var(--night); color: var(--night-text); }
 .section-head { max-width: 46rem; margin-bottom: clamp(2.75rem, 5.5vw, 4.5rem); }
 .section-head h2 {
   font-size: clamp(2.2rem, 4.6vw, 3.5rem);
@@ -433,8 +438,6 @@ html.has-casenote { overflow: hidden; }
   line-height: 1.5;
   color: var(--text-3);
 }
-.section.dark .section-head h2 { color: #fff; }
-.section.dark .section-head .intro { color: var(--night-text-2); }
 
 /* Plus sign drawn with two bars, used on everything that opens */
 .cap summary::after, .work-more summary::after, .person-more summary::after {
@@ -482,7 +485,7 @@ html.has-casenote { overflow: hidden; }
 .site .cap .deliverables .eyebrow { margin-bottom: 0.7rem; font-size: 0.85rem; color: var(--text-3); }
 .cap .deliverables ul { list-style: none; display: grid; gap: 0.55rem; }
 .cap .deliverables li { position: relative; padding-left: 1.15rem; font-size: 0.97rem; line-height: 1.45; color: var(--text-2); }
-.cap .deliverables li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.cap .deliverables li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 5px; height: 5px; border-radius: 50%; background: var(--line-strong); }
 @media (max-width: 860px) {
   .cap summary { grid-template-columns: minmax(0, 1fr) 2.25rem; }
   .cap-lead { grid-column: 1 / 2; grid-row: 2; }
@@ -496,13 +499,13 @@ html.has-casenote { overflow: hidden; }
 .work.is-openable { cursor: pointer; transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1), box-shadow 0.35s ease, background-color 0.3s ease; }
 .work.is-openable:hover { transform: translateY(-4px); background: var(--bg); box-shadow: 0 18px 44px rgba(20, 33, 51, 0.12); }
 .work.is-openable:active { transform: scale(0.985); transition-duration: 0.15s; }
-.work.is-openable:hover .work-more summary::after { background-color: var(--accent); color: #fff; }
+.work.is-openable:hover .work-more summary::after { background-color: var(--brand); color: #fff; }
 .work-more { margin-top: auto; padding-top: 0.75rem; }
 .site .work .eyebrow { color: var(--text-3); font-size: 0.82rem; font-weight: 500; margin-bottom: 0.45rem; }
 .work h3 { font-size: clamp(1.3rem, 1.9vw, 1.5rem); line-height: 1.2; letter-spacing: -0.012em; margin-bottom: 0.7rem; text-wrap: pretty; }
 .work-sum { color: var(--text-2); font-size: 0.98rem; line-height: 1.55; margin: 0 0 1rem; }
 .work-links { font-size: 0.92rem; margin: -0.25rem 0 1rem; color: var(--text-3); }
-.work-links a { color: var(--accent); text-decoration: none; }
+.work-links a { color: var(--link); text-decoration: none; }
 .work-links a:hover { text-decoration: underline; }
 .work-more summary, .person-more summary {
   list-style: none;
@@ -512,12 +515,12 @@ html.has-casenote { overflow: hidden; }
   gap: 0.55rem;
   font-size: 0.95rem;
   font-weight: 500;
-  color: var(--accent);
+  color: var(--link);
   border-radius: 999px;
 }
 .work-more summary::-webkit-details-marker, .person-more summary::-webkit-details-marker { display: none; }
-.work-more summary::after, .person-more summary::after { width: 1.5rem; height: 1.5rem; background-color: var(--accent-tint); }
-.work-more summary:hover, .person-more summary:hover { color: var(--accent-deep); }
+.work-more summary::after, .person-more summary::after { width: 1.5rem; height: 1.5rem; background-color: var(--brand-tint); }
+.work-more summary:hover, .person-more summary:hover { color: var(--brand); }
 .work-more dl { margin-top: 1.1rem; animation: wf-open 0.35s ease; }
 .work dt { font-size: 0.85rem; font-weight: 600; color: var(--text); margin-bottom: 0.15rem; }
 .work dd { margin: 0 0 0.9rem; color: var(--text-2); font-size: 0.95rem; line-height: 1.55; }
@@ -561,21 +564,22 @@ html.has-casenote { overflow: hidden; }
 .casenote dt { font-size: 1.05rem; font-weight: 600; color: var(--text); margin-bottom: 0.3rem; }
 .casenote dd { margin: 0 0 1.5rem; font-size: 1.02rem; line-height: 1.6; color: var(--text-2); }
 .casenote dd:last-child { margin-bottom: 0; }
-.casenote dd a { color: var(--accent); }
+.casenote dd a { color: var(--link); }
 @media (max-width: 1000px) { .work-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .work-list { grid-template-columns: 1fr; } }
 
 @keyframes wf-open { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
-/* ---------- Approach (dark band) ---------- */
+/* ---------- Approach: six rules set in type, a hairline over each ---------- */
 .approach {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 4vw, 3.5rem);
 }
-.approach h3 { color: #fff; font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.01em; margin-bottom: 0.65rem; }
-.approach p { color: var(--night-text-2); margin: 0; font-size: 1rem; line-height: 1.6; }
+.approach li { border-top: 1px solid var(--line); padding-top: 1.35rem; }
+.approach h3 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.01em; margin-bottom: 0.65rem; }
+.approach p { color: var(--text-2); margin: 0; font-size: 1rem; line-height: 1.6; }
 @media (max-width: 960px) { .approach { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .approach { grid-template-columns: 1fr; } }
 
@@ -611,11 +615,11 @@ html.has-casenote { overflow: hidden; }
 .datatable > div:last-child { border-bottom: 0; }
 .datatable dt { font-size: 0.85rem; font-weight: 500; color: var(--text-3); padding-top: 0.08rem; }
 .datatable dd { margin: 0; overflow-wrap: anywhere; }
-.datatable dd a { color: var(--accent); text-decoration: none; }
+.datatable dd a { color: var(--link); text-decoration: none; }
 .datatable dd a:hover { text-decoration: underline; }
 .datatable dd .muted { color: var(--text-3); }
 .datatable-note { margin: 1rem 0 0; padding: 0 0.25rem; font-size: 0.88rem; color: var(--text-3); }
-.datatable-note a { color: var(--accent); }
+.datatable-note a { color: var(--link); }
 @media (max-width: 860px) { .company-grid { grid-template-columns: 1fr; } }
 @media (max-width: 400px) { .datatable > div { grid-template-columns: 5.5rem minmax(0, 1fr); } }
 
@@ -658,18 +662,18 @@ html.has-casenote { overflow: hidden; }
 .field input, .field textarea {
   width: 100%;
   background: var(--bg);
-  border: 1px solid var(--line);
+  border: 1px solid var(--field);
   border-radius: 12px;
   padding: 0.85rem 1rem;
   font-size: 1.0625rem;
   line-height: 1.4;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.field input:hover, .field textarea:hover { border-color: var(--line-strong); }
+.field input:hover, .field textarea:hover { border-color: var(--text-2); }
 .field input:focus, .field textarea:focus {
   outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-tint);
+  border-color: var(--link);
+  box-shadow: 0 0 0 4px var(--brand-tint);
 }
 .field textarea { min-height: 10rem; resize: vertical; }
 .field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: var(--warn); }
@@ -713,7 +717,7 @@ html.has-casenote { overflow: hidden; }
 .site-footer .left svg { width: 18px; height: 18px; color: var(--logo); }
 .site-footer ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
 .site-footer a { text-decoration: none; color: var(--text-2); }
-.site-footer a:hover { color: var(--accent); text-decoration: underline; }
+.site-footer a:hover { color: var(--link); text-decoration: underline; }
 .site-footer .colophon { width: 100%; margin: 0.4rem 0 0; font-size: 0.8rem; }
 
 /* ---------- Utility pages (404) ---------- */
@@ -726,7 +730,7 @@ html.has-casenote { overflow: hidden; }
 }
 .simple h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); line-height: 1.08; letter-spacing: -0.01em; margin: 0.6rem 0 1rem; text-wrap: balance; }
 .simple p { color: var(--text-2); max-width: 36em; }
-.simple p a { color: var(--accent); }
+.simple p a { color: var(--link); }
 
 /* ---------- Why the name Manifold? ----------
    Without JavaScript, with reduced motion, or on a very short screen this is a plain
@@ -742,8 +746,8 @@ html.has-casenote { overflow: hidden; }
 .story-step h2 { font-size: clamp(2.1rem, 4.2vw, 3.4rem); margin-bottom: 1.1rem; }
 .story-step h3 { font-size: clamp(1.4rem, 2.2vw, 1.75rem); margin-bottom: 0.7rem; }
 .story-step p { color: var(--text-2); font-size: clamp(1.05rem, 1.35vw, 1.2rem); line-height: 1.55; margin: 0; max-width: 31em; }
-.story-step a { color: var(--accent); font-weight: 500; }
-.story-step a:hover { color: var(--accent-deep); }
+.story-step a { color: var(--link); font-weight: 500; }
+.story-step a:hover { color: var(--brand); }
 .story-figure { margin: 0; position: sticky; top: 6rem; }
 .story-figure img { width: 100%; height: auto; }
 .story-foot { display: none; }
@@ -812,9 +816,7 @@ html.story-pinned .site-header, html.story-pinned .site-nav { touch-action: none
   body.site { background: #fff; color: #000; font-size: 11pt; }
   .rv [data-reveal] > * { opacity: 1 !important; transform: none !important; }
   .site *, .site *::before, .site *::after { animation: none !important; transition: none !important; }
-  .section, .section.alt, .section.dark, .story { padding: 1.5rem 0; background: #fff; color: #000; }
-  .section.dark .section-head h2, .approach h3 { color: #000; }
-  .approach p, .section.dark .section-head .intro { color: #333; }
+  .section, .section.alt, .story { padding: 1.5rem 0; background: #fff; color: #000; }
   .story.is-live { height: auto; }
   .story.is-live .story-pin { position: static; height: auto; padding-top: 0; display: block; overflow: visible; }
   .story.is-live .story-grid { padding-bottom: 0; }
