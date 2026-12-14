@@ -4,8 +4,16 @@ Notable changes to manifold-llc.com. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Changed (one navy, no dark band)
+- How we work is no longer a dark navy band. It sits on the white page like the sections around it, with a thin rule above each of its six points. The page is now white and one light grey from top to bottom, and nothing changes colour as it scrolls.
+- Navy appears only on the logo, on buttons and in the drawing, and it is one navy, the logo's (`#142133`). The buttons and the bar under the current header link used a second, dustier navy before.
+- Text links are a clearer blue (`#1d4b8b`) so they read as links. The small round bullets in the deliverables lists are grey.
+- The drawing is in the logo's ink, with the data points in the link blue.
+- Form fields have a darker outline, so an empty field is easier to see.
+- The capability statement and the overview are unchanged.
+
 ### Changed (one set of colours, the name explained once, one step to a swipe)
-- "Why the name Manifold?" now sits on the white page with the same drawing as the hero, in place of a dark band. The header keeps its light colours the whole way down; it no longer turns dark over a dark section. How we work is the one dark band, as it was before, and it no longer arrives as a rounded panel.
+- "Why the name Manifold?" now sits on the white page with the same drawing as the hero, in place of a dark band. The header keeps its light colours the whole way down; it no longer turns dark over a dark section.
 - The name is explained in one place. The link under the hero drawing and the sentence about the name in About Manifold are gone.
 - On a touch screen one swipe moves the lesson one step, however long or hard the swipe, and a flick into the lesson stops on its first step. Swiping on from the last step goes to What we do; swiping back from the first leaves upward. With a mouse or trackpad the lesson still follows the scroll freely. No page-level scroll snapping is used, so the rest of the page scrolls as it always did.
 - The lesson is a little shorter to scroll through, and its text changes faster.
