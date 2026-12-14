@@ -4,6 +4,19 @@ Notable changes to manifold-llc.com. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Changed (motion, and the lesson told by scrolling)
+- New section after the hero, "Why the name Manifold?". It is a dark band that pins to the screen while the visitor scrolls: the surface turns, sample points settle onto it, the view closes in on one sample, a flat guess runs out past the data, and a stray input appears above the surface, each with its text beside it. The six steps and their wording are the lesson that used to sit under the hero drawing behind two arrow buttons; the first sentence of two steps is now that step's heading, and "Press the arrow to find out why" is gone with the arrows. Without JavaScript, with reduced motion, or on a very short screen the band is a plain list of the steps beside the finished drawing.
+- The hero drawing is now a solid surface, not a see-through wire grid: nearer parts hide what is behind them and it is lightly shaded. It springs up from a flat grid as the page opens, drifts slowly until touched, keeps turning for a moment when thrown, and resists and springs back when tilted past its limits. The link under it scrolls to the new section.
+- The headline arrives one word at a time.
+- Selected work: the six small drawings are gone. A card lifts on hover, and "Read the case note" opens the note in a sheet over the page, which grows from just under full size. Escape, the close button or a click outside closes it. Without JavaScript the note still opens in place.
+- What we do and the founders' full bios open and close at a steady pace.
+- About Manifold opens with its first two paragraphs as a large statement whose words fill in as it is scrolled through.
+- The two dark bands arrive as rounded panels and widen to the full width. Over a dark band the header turns dark with it, in one step.
+- A short bar under the header links marks the section on screen and slides between them. On a phone the link row scrolls to keep the current one in view.
+- Buttons and cards press in slightly when clicked. A form field that fails validation shakes as well as turning red.
+- Labels on the drawing are IBM Plex Sans. The front page no longer preloads the serif or the monospace font, which only the print pages use.
+- The capability statement and the overview are unchanged.
+
 ### Changed (fewer design tells)
 - Headings no longer end in a period: the headline, the six rules under How we work, and the 404 heading. Sentences inside the text keep theirs.
 - Removed the small label above the headline ("Northern Virginia, TS/SCI with CI polygraph, Advise or Build"); the same facts sit in the strip under the hero and in the lead. The "404" label above the 404 heading is gone too.

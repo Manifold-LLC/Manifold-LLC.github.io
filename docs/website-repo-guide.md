@@ -65,7 +65,7 @@ site/
 ├── assets/
 │   ├── css/site.css            # one stylesheet; tokens at the top
 │   ├── css/capability-statement.css   # print layout for the one-pager
-│   ├── js/site.js              # footer year, form handler; no framework
+│   ├── js/site.js              # motion, form handler; no framework
 │   ├── fonts/*.woff2 + LICENSE # self-hosted, latin subset, variable where available
 │   └── img/                    # generated SVGs, og.png; no stock photography
 ├── scripts/                    # generators: surface.py, og.html, icon.html, render.js
