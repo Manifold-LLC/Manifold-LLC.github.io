@@ -4,6 +4,15 @@ Notable changes to manifold-llc.com. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Changed (a shorter hero, nothing said twice, one picture of the work)
+- Hero: one sentence under the headline, then the button and the overview link, then three facts (Location, Delivery, Clearances) in the same column, beside the drawing. The other three sentences of the opening paragraph are in About Manifold, word for word, under "We started the firm for a simple reason...".
+- Said once where it was said two or three times: "Reach us" under the hero, the Location row beside the contact form (with its "Eastern time" note) and the footer line about the form service are gone. The email address is still in the contact section, the company data and the footer; the location is still under the hero, in the company data and in the footer; the fine print under the form still names Web3Forms.
+- The FastSAR case note has a picture: a radar image of the Panama Canal's Pacific entrance formed by FastSAR, with its credit. It is the first photograph of the work on the site. It loads only when the note is opened.
+- Headings and strong text are in the logo's navy ink (`#142133`) where they were near-black, and the greys are slightly cool to sit with it.
+- Founder photographs are a fifth larger on wide screens and on phones. They are as large as the existing files allow.
+- Opening a case note with a mouse or a finger no longer draws a focus ring on its Close button. With the keyboard the ring follows the shape of what it is on (round on round buttons and pills).
+- The capability statement and the overview are unchanged.
+
 ### Changed (art-direction pass on the whole site)
 - Hero: the first sentence of the opening paragraph is set larger and the button follows it, so the button is on the first screen on phones and on laptops. The rest of the paragraph follows at reading size. The words are unchanged. The second action is a text link with a chevron, so the hero has one pill. On wide screens the drawing is larger.
 - Header on phones: all five links fit across the screen, where "Contact" used to be cut off. The header is shorter and has a hairline under it. On windows between 761 and 900 pixels wide the Capability statement pill is left out, where it used to wrap onto a row of its own.
