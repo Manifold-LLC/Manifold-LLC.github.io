@@ -4,6 +4,19 @@ Notable changes to manifold-llc.com. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Changed (art-direction pass on the whole site)
+- Hero: the first sentence of the opening paragraph is set larger and the button follows it, so the button is on the first screen on phones and on laptops. The rest of the paragraph follows at reading size. The words are unchanged. The second action is a text link with a chevron, so the hero has one pill. On wide screens the drawing is larger.
+- Header on phones: all five links fit across the screen, where "Contact" used to be cut off. The header is shorter and has a hairline under it. On windows between 761 and 900 pixels wide the Capability statement pill is left out, where it used to wrap onto a row of its own.
+- A box now means "this opens": capability rows, work cards and founder cards keep theirs. The facts under the hero, the company data and the contact details are ruled rows.
+- How we work is a ruled list, the rule on the left and its text on the right, one column on phones.
+- About Manifold: the first sentence is the statement. "We started the firm for a simple reason..." follows at reading size beside Working with us. The company data is three columns on wide screens.
+- Section introductions and the one-line capability summaries are in the darker body grey. The lightest grey is for labels only.
+- Capability rows on phones: the plus sits beside the title and the summary runs the full width. Founder cards on phones: the photo and the name share a row.
+- Small text uses five sizes where it used sixteen.
+- The lesson: on wide screens every step's heading starts at the same height, so it no longer shifts from step to step. On phones the text is slightly larger, and on the smallest phones the longest step clears the dots.
+- The page arrives faster: the hero sequence finishes in about 1.3 seconds, down from about 2.5, and sections rise a shorter distance as they come in. The logo animation is unchanged.
+- The capability statement and the overview are unchanged.
+
 ### Changed (one navy, no dark band)
 - How we work is no longer a dark navy band. It sits on the white page like the sections around it, with a thin rule above each of its six points. The page is now white and one light grey from top to bottom, and nothing changes colour as it scrolls.
 - Navy appears only on the logo, on buttons and in the drawing, and it is one navy, the logo's (`#142133`). The buttons and the bar under the current header link used a second, dustier navy before.
