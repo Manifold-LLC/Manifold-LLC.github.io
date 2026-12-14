@@ -8,7 +8,7 @@
   <title>Manifold | AI/ML expertise for Intelligence Community program offices</title>
   <meta name="description" content="A small, cleared Virginia firm whose people have served as trusted agents and SETA engineers inside Intelligence Community acquisition offices. Independent advice on what to buy, what to build, and how to get it accredited and running on the high side. Engineering when the answer is build.">
   <link rel="canonical" href="https://manifold-llc.com/">
-  <meta name="theme-color" content="#f6f4ee">
+  <meta name="theme-color" content="#ffffff">
   <meta name="color-scheme" content="light">
 
   <meta property="og:type" content="website">
@@ -25,10 +25,8 @@
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-  <link rel="preload" href="assets/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=acb485a315">
+  <link rel="stylesheet" href="assets/css/site.css?v=b174d8e8bf">
 
   <script type="application/ld+json">
   {
@@ -83,7 +81,7 @@
   <!-- Hero -->
   <section class="hero">
     <div class="wrap">
-      <h1>Independent AI/ML guidance for Intelligence Community program offices</h1>
+      <h1><span class="w">Independent</span> <span class="w">AI/ML</span> <span class="w">guidance</span> <span class="w">for</span> <span class="w">Intelligence</span> <span class="w">Community</span> <span class="w">program</span> <span class="w">offices</span></h1>
       <div class="hero-grid">
         <div class="hero-copy">
           <p class="lead">Manifold is a small Virginia-based AI/ML firm founded by senior technical leaders with firsthand experience supporting the Intelligence Community. Our backgrounds span trusted-agent and SETA roles, from prototyping and technical requirements to source selections and strategic investment decisions. We help government organizations determine what to buy, what to build, and how to deploy AI/ML capabilities in secure environments. We provide independent advisory services or hands-on development, maintaining a strict separation between the two for each customer.</p>
@@ -96,7 +94,7 @@
           <div class="manifold-stage">
             <img src="assets/img/manifold-surface.svg" width="760" height="620" alt="Line drawing of a curved two-dimensional surface drawn as a wire grid.">
           </div>
-          <figcaption><span>Why the name Manifold? A manifold is a mathematical term for a smooth surface of any dimension, and the idea is central to Artificial Intelligence.</span></figcaption>
+          <figcaption><a class="more" href="#why">Why the name Manifold?</a></figcaption>
         </figure>
       </div>
 
@@ -121,7 +119,54 @@
     </div>
   </section>
 
-  <!-- 01 Capabilities -->
+  <!-- Why the name. With JavaScript the block pins to the screen and the drawing follows the scroll (assets/js/manifold.js). -->
+  <section class="story" id="why" aria-labelledby="why-h" data-dark data-expand>
+    <div class="story-pin">
+      <div class="wrap story-grid">
+        <div class="story-text">
+          <ol class="story-steps">
+            <li class="story-step">
+              <h2 id="why-h">Why the name Manifold?</h2>
+              <p>A manifold is a mathematical term for a smooth surface of any dimension, and the idea is central to Artificial Intelligence.</p>
+            </li>
+            <li class="story-step">
+              <h3>Real data lives on a manifold</h3>
+              <p>Images, signals and text are high-dimensional, but real examples sit near a thin, curved surface inside that space. Modern AI is, in large part, the attempt to learn that manifold from samples.</p>
+            </li>
+            <li class="story-step">
+              <h3>Up close, it looks flat</h3>
+              <p>Move in on any sample and the surface is nearly a plane, so a model interpolates well between examples it has seen. Most demos live here.</p>
+            </li>
+            <li class="story-step">
+              <h3>Beyond the data</h3>
+              <p>The surface curves, but the model's flat approximation continues in a straight line. Beyond the training samples, the two diverge. The model can still produce confident predictions, even where it has little evidence to support them. This is extrapolation, and it is a critical source of operational risk.</p>
+            </li>
+            <li class="story-step">
+              <h3>Off the surface</h3>
+              <p>An input can fall near the training data without following the patterns the model learned. Sensor drift, pipeline changes, and corrupted imagery can push observations off the learned manifold, even when they appear familiar. The model may still respond confidently. Evaluating against unseen operational data and testing these failure modes reveals where its predictions become unreliable.</p>
+            </li>
+            <li class="story-step">
+              <h3>Why this matters</h3>
+              <p>It is easy, inside an AI program, to see only the flat patch you stand on. Seeing the curve takes someone who has experience seeing outside it. That is what Manifold does, as independent advisors or as the team doing the research and development. <a href="#contact">Start a conversation.</a></p>
+            </li>
+          </ol>
+        </div>
+        <figure class="story-figure">
+          <div class="manifold-stage">
+            <img src="assets/img/manifold-surface-light.svg" width="760" height="620" alt="Line drawing of a curved two-dimensional surface drawn as a wire grid." loading="lazy">
+          </div>
+        </figure>
+      </div>
+      <div class="story-foot">
+        <div class="wrap">
+          <div class="story-dots" aria-hidden="true"></div>
+          <a class="story-skip" href="#capabilities">Skip to what we do</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capabilities -->
   <section class="section alt" id="capabilities" aria-labelledby="capabilities-h">
     <div class="wrap">
       <div class="section-head" data-reveal>
@@ -224,7 +269,7 @@
     </div>
   </section>
 
-  <!-- 02 Work -->
+  <!-- Work -->
   <section class="section" id="work" aria-labelledby="work-h">
     <div class="wrap">
       <div class="section-head" data-reveal>
@@ -234,14 +279,6 @@
 
       <ol class="work-list" data-reveal>
         <li class="work" id="dark-vessels">
-          <div class="work-fig" aria-hidden="true">
-            <svg viewBox="0 0 240 120" focusable="false">
-              <polygon class="a" points="22,8 70,8 92,112 44,112" fill="currentColor" fill-opacity=".07"/><polygon class="a" points="96,8 144,8 150,112 102,112" fill="currentColor" fill-opacity=".1"/><polygon class="a" points="176,8 224,8 208,112 160,112" fill="currentColor" fill-opacity=".13"/>
-              <g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="40" cy="30" r="2.4"/><circle cx="72" cy="86" r="2.4"/><circle cx="58" cy="64" r="2.4"/><circle cx="112" cy="28" r="2.4"/><circle cx="136" cy="92" r="2.4"/><circle cx="108" cy="76" r="2.4"/><circle cx="198" cy="34" r="2.4"/><circle cx="178" cy="60" r="2.4"/><circle cx="204" cy="98" r="2.4"/></g>
-              <path class="a wf-draw" d="M52 40 L124 58 L190 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="150"/>
-              <g class="a" fill="currentColor"><circle class="wf-pulse d1" cx="52" cy="40" r="4"/><circle class="wf-pulse d2" cx="124" cy="58" r="4"/><circle class="wf-pulse d3" cx="190" cy="80" r="4"/></g>
-            </svg>
-          </div>
           <p class="eyebrow">Research &middot; Maritime &middot; Unpublished draft</p>
           <h3>Re-finding ships that switch off AIS</h3>
           <p class="work-sum">A multi-sensor tracker that re-finds dark vessels from one satellite pass to the next, scored against AIS it never saw.</p>
@@ -258,13 +295,6 @@
           </details>
         </li>
         <li class="work" id="fastsar">
-          <div class="work-fig" aria-hidden="true">
-            <svg viewBox="0 0 240 120" focusable="false">
-              <g class="a" fill="none" stroke="currentColor" stroke-width="1.2"><circle class="wf-ring d1" cx="34" cy="34" r="46"/><circle class="wf-ring d2" cx="34" cy="34" r="46"/><circle class="wf-ring d3" cx="34" cy="34" r="46"/></g>
-              <g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="27" y="29" width="14" height="10" rx="1"/><path d="M14 34h13M41 34h13M34 39v8"/></g>
-              <g class="a" fill="currentColor"><rect class="wf-pulse d1" x="128" y="28" width="14" height="14" fill-opacity="0.12"/><rect class="wf-pulse d1" x="128" y="44" width="14" height="14" fill-opacity="0.3"/><rect class="wf-pulse d1" x="128" y="60" width="14" height="14" fill-opacity="0.2"/><rect class="wf-pulse d1" x="128" y="76" width="14" height="14" fill-opacity="0.1"/><rect class="wf-pulse d2" x="144" y="28" width="14" height="14" fill-opacity="0.25"/><rect class="wf-pulse d2" x="144" y="44" width="14" height="14" fill-opacity="0.7"/><rect class="wf-pulse d2" x="144" y="60" width="14" height="14" fill-opacity="0.45"/><rect class="wf-pulse d2" x="144" y="76" width="14" height="14" fill-opacity="0.15"/><rect class="wf-pulse d3" x="160" y="28" width="14" height="14" fill-opacity="0.2"/><rect class="wf-pulse d3" x="160" y="44" width="14" height="14" fill-opacity="0.9"/><rect class="wf-pulse d3" x="160" y="60" width="14" height="14" fill-opacity="0.6"/><rect class="wf-pulse d3" x="160" y="76" width="14" height="14" fill-opacity="0.3"/><rect class="wf-pulse d4" x="176" y="28" width="14" height="14" fill-opacity="0.15"/><rect class="wf-pulse d4" x="176" y="44" width="14" height="14" fill-opacity="0.5"/><rect class="wf-pulse d4" x="176" y="60" width="14" height="14" fill-opacity="0.95"/><rect class="wf-pulse d4" x="176" y="76" width="14" height="14" fill-opacity="0.35"/><rect class="wf-pulse d5" x="192" y="28" width="14" height="14" fill-opacity="0.1"/><rect class="wf-pulse d5" x="192" y="44" width="14" height="14" fill-opacity="0.3"/><rect class="wf-pulse d5" x="192" y="60" width="14" height="14" fill-opacity="0.5"/><rect class="wf-pulse d5" x="192" y="76" width="14" height="14" fill-opacity="0.75"/><rect class="wf-pulse d6" x="208" y="28" width="14" height="14" fill-opacity="0.08"/><rect class="wf-pulse d6" x="208" y="44" width="14" height="14" fill-opacity="0.15"/><rect class="wf-pulse d6" x="208" y="60" width="14" height="14" fill-opacity="0.3"/><rect class="wf-pulse d6" x="208" y="76" width="14" height="14" fill-opacity="0.4"/></g>
-            </svg>
-          </div>
           <p class="eyebrow">Research &middot; Radar &middot; Open source</p>
           <h3>FastSAR: radar image formation on CPUs, GPUs and TPUs</h3>
           <p class="work-sum">An open-source library that forms radar images faster than every open-source implementation tested, at equal or better accuracy.</p>
@@ -282,12 +312,6 @@
           </details>
         </li>
         <li class="work" id="vessel-model">
-          <div class="work-fig" aria-hidden="true">
-            <svg viewBox="0 0 240 120" focusable="false">
-              <path d="M16 96 C50 94 74 82 104 70" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 4"/>
-              <g class="a" fill="currentColor"><ellipse class="wf-pulse d3" cx="196" cy="38" rx="34" ry="22" fill-opacity=".1" transform="rotate(-18 196 38)"/><ellipse class="wf-pulse d2" cx="168" cy="48" rx="23" ry="15" fill-opacity=".16" transform="rotate(-18 168 48)"/><ellipse class="wf-pulse d1" cx="140" cy="58" rx="13" ry="9" fill-opacity=".24" transform="rotate(-18 140 58)"/><path d="M98 66 l12 0 l5 5 l-5 5 l-12 0 z" transform="rotate(-18 106 71)"/></g>
-            </svg>
-          </div>
           <p class="eyebrow">Research &middot; Vessel movement &middot; Under review</p>
           <h3>A foundation model for where vessels go</h3>
           <p class="work-sum">One model, pretrained on public AIS traffic, that forecasts where a vessel will be as a probability map.</p>
@@ -304,13 +328,6 @@
           </details>
         </li>
         <li class="work" id="uarc-rag">
-          <div class="work-fig" aria-hidden="true">
-            <svg viewBox="0 0 240 120" focusable="false">
-              <rect x="8" y="10" width="224" height="100" rx="6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4"/>
-              <g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="26" y="38" width="30" height="38" rx="2"/><rect x="32" y="32" width="30" height="38" rx="2"/><rect x="38" y="26" width="30" height="38" rx="2"/><path d="M44 36h18M44 43h18M44 50h12"/><path d="M168 42h44a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4h-28l-8 8v-8h-8a4 4 0 0 1-4-4V46a4 4 0 0 1 4-4z"/><path d="M176 54h28M176 62h18"/><path d="M76 58h22M138 58h18" stroke-dasharray="2 3"/></g>
-              <g class="a"><circle cx="118" cy="58" r="15" fill="none" stroke="currentColor" stroke-width="1.6"/><circle class="wf-travel" cx="74" cy="58" r="3.2" fill="currentColor"/></g>
-            </svg>
-          </div>
           <p class="eyebrow">Delivery &middot; Generative AI</p>
           <h3>Generative AI for CUI at a Navy UARC</h3>
           <p class="work-sum">A language-model assistant over Controlled Unclassified Information, delivered to production on Amazon Bedrock in an Impact Level 4 AWS GovCloud environment.</p>
@@ -327,13 +344,6 @@
           </details>
         </li>
         <li class="work" id="geo-fm">
-          <div class="work-fig" aria-hidden="true">
-            <svg viewBox="0 0 240 120" focusable="false">
-              <g class="a" fill="currentColor"><rect class="wf-pulse d1" x="18" y="30" width="17" height="17" fill-opacity=".28"/><rect class="wf-pulse d2" x="18" y="50" width="17" height="17" fill-opacity=".28"/><rect class="wf-pulse d3" x="18" y="70" width="17" height="17" fill-opacity=".28"/><rect class="wf-pulse d2" x="38" y="30" width="17" height="17" fill-opacity=".28"/><rect class="wf-pulse d3" x="38" y="50" width="17" height="17" fill-opacity=".28"/><rect class="wf-pulse d4" x="38" y="70" width="17" height="17" fill-opacity=".28"/><rect class="wf-pulse d3" x="58" y="30" width="17" height="17" fill-opacity=".28"/><rect class="wf-pulse d4" x="58" y="50" width="17" height="17" fill-opacity=".28"/><rect class="wf-pulse d1" x="58" y="70" width="17" height="17" fill-opacity=".28"/><rect class="wf-pulse d4" x="78" y="30" width="17" height="17" fill-opacity=".28"/><rect class="wf-pulse d1" x="78" y="50" width="17" height="17" fill-opacity=".28"/><rect class="wf-pulse d2" x="78" y="70" width="17" height="17" fill-opacity=".28"/></g>
-              <path d="M104 60h26m-6-5l6 5l-6 5" fill="none" stroke="currentColor" stroke-width="1.4"/>
-              <g class="a" fill="none" stroke="currentColor" stroke-width="1.6"><path class="wf-pulse d1" d="M150 80l36-12l36 12l-36 12z"/><path class="wf-pulse d2" d="M150 62l36-12l36 12l-36 12z"/><path class="wf-pulse d3" d="M150 44l36-12l36 12l-36 12z"/></g>
-            </svg>
-          </div>
           <p class="eyebrow">Delivery &middot; Foundation models</p>
           <h3>Geospatial foundation models</h3>
           <p class="work-sum">Architects for a customer's foundation-model effort over overhead data, working directly with Google and NVIDIA engineering teams.</p>
@@ -350,12 +360,6 @@
           </details>
         </li>
         <li class="work" id="ic-acquisition">
-          <div class="work-fig" aria-hidden="true">
-            <svg viewBox="0 0 240 120" focusable="false">
-              <g class="a" fill="currentColor"><polygon class="wf-pulse d1" points="12,44 44,44 54,60 44,76 12,76 22,60"/><polygon class="wf-pulse d2" points="56,44 88,44 98,60 88,76 56,76 66,60"/><polygon class="wf-pulse d3" points="100,44 132,44 142,60 132,76 100,76 110,60"/><polygon class="wf-pulse d4" points="144,44 176,44 186,60 176,76 144,76 154,60"/><polygon class="wf-pulse d5" points="188,44 220,44 230,60 220,76 188,76 198,60"/></g>
-              <path d="M12 92h216" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 4"/>
-            </svg>
-          </div>
           <p class="eyebrow">Experience &middot; Acquisition</p>
           <h3>A decade inside Intelligence Community acquisition</h3>
           <p class="work-sum">Nearly a decade supporting acquisition and R&amp;D programs: requirements, proposal and BAA evaluation, training, and advice to senior leadership.</p>
@@ -375,8 +379,8 @@
     </div>
   </section>
 
-  <!-- 03 Approach -->
-  <section class="section dark" id="approach" aria-labelledby="approach-h">
+  <!-- Approach -->
+  <section class="section dark" id="approach" aria-labelledby="approach-h" data-dark data-expand>
     <div class="wrap">
       <div class="section-head" data-reveal>
         <h2 id="approach-h">How we work</h2>
@@ -412,17 +416,20 @@
     </div>
   </section>
 
-  <!-- 04 Company -->
+  <!-- Company -->
   <section class="section alt" id="company" aria-labelledby="company-h">
     <div class="wrap">
       <div class="section-head" data-reveal>
         <h2 id="company-h">About Manifold</h2>
       </div>
 
+      <div class="statement" data-words>
+        <p>Manifold LLC is a Virginia small business founded by two practitioners who have spent their careers inside Intelligence Community research and acquisition.</p>
+        <p>We started the firm for a simple reason. The people deciding how to spend large sums on AI in government rarely have an advisor who has both worked an acquisition and trained a model. We have done both, and that pairing is the Manifold standard.</p>
+      </div>
+
       <div class="company-grid" data-reveal>
         <div class="prose">
-          <p class="first">Manifold LLC is a Virginia small business founded by two practitioners who have spent their careers inside Intelligence Community research and acquisition.</p>
-          <p>We started the firm for a simple reason. The people deciding how to spend large sums on AI in government rarely have an advisor who has both worked an acquisition and trained a model. We have done both, and that pairing is the Manifold standard.</p>
           <p>The name comes from geometry. A manifold is a smooth surface of any dimension.</p>
 
           <h3>Working with us</h3>
@@ -478,7 +485,7 @@
     </div>
   </section>
 
-  <!-- 05 Contact -->
+  <!-- Contact -->
   <section class="section" id="contact" aria-labelledby="contact-h">
     <div class="wrap">
       <div class="section-head" data-reveal>
@@ -558,7 +565,7 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=6c369fe11e" defer></script>
-<script src="assets/js/manifold.js?v=80d741f330" defer></script>
+<script src="assets/js/site.js?v=1636d745ce" defer></script>
+<script src="assets/js/manifold.js?v=780cfa5b11" defer></script>
 </body>
 </html>
