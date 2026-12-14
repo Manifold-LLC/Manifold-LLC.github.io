@@ -10,7 +10,7 @@ The site is one hand-written content page, a 404 page and a print-styled capabil
 |---|---|
 | `index.html` | The site. All copy lives here. |
 | `scripts/stamp.py` | Rewrites the `?v=` content hash on every CSS and JS link in the four pages. Run after changing assets; CI checks it. |
-| `assets/js/manifold.js` | The surface drawn live, twice: in the hero, where it can be picked up and turned, and in "Why the name Manifold?", where the scroll position walks it through a six-step lesson on the data manifold. On a touch screen one swipe turns one step. Same surface as `scripts/surface.py`. |
+| `assets/js/manifold.js` | The surface drawn live, twice: in the hero, where it can be picked up and turned, and in "Why the name Manifold?", where it walks through a six-step lesson on the data manifold: by scrolling down the page with a mouse or trackpad, and by swiping sideways, one step to a swipe, on a touch screen. Same surface as `scripts/surface.py`. |
 | `capability-statement.html` | Print-styled two-page capability statement (styles in `assets/css/capability-statement.css`). `manifold-capability-statement.pdf` is rendered from it. |
 | `slick-sheet.html` | One-page overview for capture teams and events (styles in `assets/css/slick-sheet.css`). `manifold-overview.pdf` is rendered from it. |
 | `404.html` | Not-found page (GitHub Pages serves it automatically). |
