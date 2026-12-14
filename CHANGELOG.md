@@ -4,14 +4,23 @@ Notable changes to manifold-llc.com. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Changed (one set of colours, the name explained once, one step to a swipe)
+- "Why the name Manifold?" now sits on the white page with the same drawing as the hero, in place of a dark band. The header keeps its light colours the whole way down; it no longer turns dark over a dark section. How we work is the one dark band, as it was before, and it no longer arrives as a rounded panel.
+- The name is explained in one place. The link under the hero drawing and the sentence about the name in About Manifold are gone.
+- On a touch screen one swipe moves the lesson one step, however long or hard the swipe, and a flick into the lesson stops on its first step. Swiping on from the last step goes to What we do; swiping back from the first leaves upward. With a mouse or trackpad the lesson still follows the scroll freely. No page-level scroll snapping is used, so the rest of the page scrolls as it always did.
+- The lesson is a little shorter to scroll through, and its text changes faster.
+- The About Manifold statement is plain text that fades in with the rest of its section; its words no longer fill in one by one.
+- The hero drawing is picked up only by a sideways drag. A thumb scrolling down the page over it no longer stops it or nudges it.
+- A link that jumps to another section passes the lesson without running it.
+- The capability statement and the overview are unchanged.
+
 ### Changed (motion, and the lesson told by scrolling)
-- New section after the hero, "Why the name Manifold?". It is a dark band that pins to the screen while the visitor scrolls: the surface turns, sample points settle onto it, the view closes in on one sample, a flat guess runs out past the data, and a stray input appears above the surface, each with its text beside it. The six steps and their wording are the lesson that used to sit under the hero drawing behind two arrow buttons; the first sentence of two steps is now that step's heading, and "Press the arrow to find out why" is gone with the arrows. Without JavaScript, with reduced motion, or on a very short screen the band is a plain list of the steps beside the finished drawing.
-- The hero drawing is now a solid surface, not a see-through wire grid: nearer parts hide what is behind them and it is lightly shaded. It springs up from a flat grid as the page opens, drifts slowly until touched, keeps turning for a moment when thrown, and resists and springs back when tilted past its limits. The link under it scrolls to the new section.
+- New section after the hero, "Why the name Manifold?". It pins to the screen while the visitor scrolls: the surface turns, sample points settle onto it, the view closes in on one sample, a flat guess runs out past the data, and a stray input appears above the surface, each with its text beside it. The six steps and their wording are the lesson that used to sit under the hero drawing behind two arrow buttons; the first sentence of two steps is now that step's heading, and "Press the arrow to find out why" is gone with the arrows. Without JavaScript, with reduced motion, or on a very short screen the section is a plain list of the steps beside the finished drawing.
+- The hero drawing is now a solid surface, not a see-through wire grid: nearer parts hide what is behind them and it is lightly shaded. It springs up from a flat grid as the page opens, drifts slowly until touched, keeps turning for a moment when thrown, and resists and springs back when tilted past its limits.
 - The headline arrives one word at a time.
 - Selected work: the six small drawings are gone. A card lifts on hover, and "Read the case note" opens the note in a sheet over the page, which grows from just under full size. Escape, the close button or a click outside closes it. Without JavaScript the note still opens in place.
 - What we do and the founders' full bios open and close at a steady pace.
-- About Manifold opens with its first two paragraphs as a large statement whose words fill in as it is scrolled through.
-- The two dark bands arrive as rounded panels and widen to the full width. Over a dark band the header turns dark with it, in one step.
+- About Manifold opens with its first two paragraphs as a large statement.
 - A short bar under the header links marks the section on screen and slides between them. On a phone the link row scrolls to keep the current one in view.
 - Buttons and cards press in slightly when clicked. A form field that fails validation shakes as well as turning red.
 - Labels on the drawing are IBM Plex Sans. The front page no longer preloads the serif or the monospace font, which only the print pages use.
