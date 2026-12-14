@@ -4,6 +4,12 @@ Notable changes to manifold-llc.com. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Changed (fewer design tells)
+- Headings no longer end in a period: the headline, the six rules under How we work, and the 404 heading. Sentences inside the text keep theirs.
+- Removed the small label above the headline ("Northern Virginia, TS/SCI with CI polygraph, Advise or Build"); the same facts sit in the strip under the hero and in the lead. The "404" label above the 404 heading is gone too.
+- Headings are set with less negative letter-spacing, closer to the font's natural spacing.
+- The capability statement and the overview are unchanged.
+
 ### Changed (cleaner, quieter design)
 - The front page and the 404 page were restyled after a cleaner, product-site look. Headings are now IBM Plex Sans, semibold and tightly set, in place of the serif. Pages are white with light-grey sections and one dark navy band (How we work). Cards and expanding rows are rounded panels in place of boxes drawn with lines. The monospace capital labels are gone.
 - Labels that repeated the heading below them were removed: the numbered section labels ("02 Selected work" above "Selected work") and "Principal" above each founder under "Principals". The capability rows lost their numbers too.
