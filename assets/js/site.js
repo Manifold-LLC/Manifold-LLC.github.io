@@ -86,7 +86,7 @@
   var cards = [].slice.call(document.querySelectorAll(".work"));
   if (cards.length && window.HTMLDialogElement) {
     var sheet = document.createElement("dialog"), closing = null;
-    sheet.className = "casenote"; sheet.setAttribute("aria-labelledby", "casenote-title");
+    sheet.className = "casenote"; sheet.setAttribute("aria-labelledby", "casenote-title"); sheet.tabIndex = -1;
     sheet.innerHTML = '<button class="casenote-close" type="button" aria-label="Close"></button><div class="casenote-body"></div>';
     document.body.appendChild(sheet);
     var sheetBody = sheet.querySelector(".casenote-body");
@@ -95,14 +95,14 @@
       sheetBody.textContent = "";
       var title = document.createElement("h2");
       title.id = "casenote-title"; title.textContent = card.querySelector("h3").textContent;
-      [card.querySelector(".eyebrow"), title, card.querySelector(".work-sum"), card.querySelector(".work-links"), card.querySelector(".work-more dl")].forEach(function (part) {
+      [card.querySelector(".eyebrow"), title, card.querySelector(".work-sum"), card.querySelector(".work-links"), card.querySelector(".work-more figure"), card.querySelector(".work-more dl")].forEach(function (part) {
         if (part) sheetBody.appendChild(part === title ? part : part.cloneNode(true));
       });
       var bar = window.innerWidth - root.clientWidth; // keep the page from shifting when its scrollbar goes
       if (bar > 0) document.body.style.paddingRight = bar + "px";
       root.classList.add("has-casenote");
       sheet.classList.remove("is-closing");
-      sheet.showModal(); sheet.scrollTop = 0;
+      sheet.showModal(); sheet.focus(); sheet.scrollTop = 0; // focus on the sheet itself, so opening it by mouse or touch draws no ring on Close
     };
     var closeSheet = function () {
       if (!sheet.open || closing) return;
