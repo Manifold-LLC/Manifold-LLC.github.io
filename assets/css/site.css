@@ -808,13 +808,14 @@ html.has-casenote { overflow: hidden; }
 .simple p a { color: var(--link); }
 
 /* ---------- Why the name Manifold? ----------
-   Without JavaScript, with reduced motion, or on a very short screen this is a plain
-   section: the steps in a list beside the drawing. Otherwise manifold.js adds
-   .is-live: the section is taller than the screen, its content pins, and the drawing
-   and the step on show follow how far the visitor has scrolled through it. */
+   Without JavaScript or with reduced motion this is a plain section: the steps in a
+   list beside the drawing. Otherwise manifold.js adds one of two classes.
+   .is-live (mouse or trackpad): the section is taller than the screen, its content
+   pins, and the drawing and the step on show follow how far the visitor has scrolled.
+   .is-swipe (touch screens): the steps are a row that scrolls sideways and stops on
+   each one, and the drawing follows that row. Up-and-down scrolling stays the browser's. */
 .story { position: relative; padding: var(--section-y) 0; --step: 60vh; }
-.story.is-paged { --step: 100vh; }
-@supports (height: 1svh) { .story { --step: 60svh; } .story.is-paged { --step: 100svh; } }
+@supports (height: 1svh) { .story { --step: 60svh; } }
 .story-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
 .story-steps { list-style: none; display: grid; gap: clamp(2.25rem, 4vw, 3.25rem); }
 .story-step h2, .story-step h3 { line-height: 1.08; letter-spacing: -0.018em; text-wrap: balance; }
@@ -870,13 +871,70 @@ html.has-casenote { overflow: hidden; }
 .story-skip { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9375rem; font-weight: 500; color: var(--text-3); text-decoration: none; white-space: nowrap; }
 .story-skip::after { content: ""; width: 0.45em; height: 0.45em; margin-top: -0.25em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
 .story-skip:hover { color: var(--text); }
-/* On a touch screen (.is-paged) the lesson turns like pages. While it is pinned
-   (manifold.js puts story-pinned on <html>), the browser's own up-and-down scrolling is
-   switched off over it and over the header, and the script moves it one step for each
-   swipe. The steps sit a full screen apart there, so a hard flick into the lesson has
-   room to run out behind the pinned block without carrying the page past it. */
-html.story-pinned .story, html.story-pinned .story-pin { touch-action: none; touch-action: pinch-zoom; }
-html.story-pinned .site-header, html.story-pinned .site-nav { touch-action: none; touch-action: pan-x pinch-zoom; }
+.story-nav { display: none; }
+
+/* Touch screens. The row of steps is the only thing that scrolls sideways; it covers
+   the drawing as well, which sits behind its empty top, so a swipe anywhere on the
+   lesson turns it. scroll-snap-stop keeps one swipe to one step however hard it is. */
+.story.is-swipe {
+  --fig-w: min(100vw - 2 * var(--gutter), 34rem);
+  --fig-h: min(var(--fig-w) * 620 / 760, 46vh);
+  --bar-h: 2.75rem;
+  padding: clamp(1.5rem, 5vw, 3rem) 0 clamp(2.5rem, 6vw, 4rem);
+}
+@supports (height: 1svh) { .story.is-swipe { --fig-h: min(var(--fig-w) * 620 / 760, 46svh); } }
+.story.is-swipe .story-pin { position: relative; }
+.story.is-swipe .story-grid { display: block; max-width: none; padding: 0; }
+.story.is-swipe .story-figure {
+  position: absolute; z-index: 0; top: 0; left: 0; right: 0;
+  max-width: none; height: var(--fig-h);
+  display: flex; justify-content: center;
+  pointer-events: none;
+}
+.story.is-swipe .manifold-stage { flex: none; height: var(--fig-h); width: calc(var(--fig-h) * 760 / 620); }
+.story.is-swipe .manifold-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 1.75rem 1.1rem var(--bg); }
+.story.is-swipe .story-steps {
+  position: relative; z-index: 1;
+  display: flex; gap: 0;
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.story.is-swipe .story-steps::-webkit-scrollbar { display: none; }
+.story.is-swipe .story-step {
+  flex: 0 0 100%; min-width: 0;
+  scroll-snap-align: start; scroll-snap-stop: always;
+  padding: calc(var(--fig-h) + var(--bar-h) + 2rem) max(var(--gutter), (100% - 34rem) / 2) 0;
+}
+.story.is-swipe .story-step h2, .story.is-swipe .story-step h3 { font-size: clamp(1.5rem, 6.2vw, 2.1rem); margin-bottom: 0.7rem; }
+.story.is-swipe .story-step p { font-size: 1rem; line-height: 1.5; max-width: none; }
+@media (min-width: 641px) { .story.is-swipe .story-step p { font-size: 1.0625rem; line-height: 1.55; } }
+.story.is-swipe .story-foot {
+  display: block; position: absolute; z-index: 2; left: 0; right: 0;
+  top: calc(var(--fig-h) + 0.75rem);
+  pointer-events: none;
+}
+.story.is-swipe .story-foot .wrap { max-width: calc(34rem + 2 * var(--gutter)); height: var(--bar-h); }
+.story.is-swipe .story-skip { display: none; }
+.story.is-swipe .story-nav { display: flex; gap: 0.6rem; pointer-events: auto; }
+.story-arrow {
+  position: relative; width: 2.75rem; height: 2.75rem; flex: none;
+  border: 0; border-radius: 50%; padding: 0; cursor: pointer;
+  background: var(--bg-alt); color: var(--text);
+  transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+}
+.story-arrow.is-next { background: var(--brand); color: #fff; }
+.story-arrow::before {
+  content: ""; position: absolute; top: 50%; left: 50%;
+  width: 0.55rem; height: 0.55rem; margin: -0.275rem 0 0 -0.14rem;
+  border-left: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.story-arrow.is-next::before { margin-left: -0.42rem; transform: rotate(-135deg); }
+.story-arrow:active { transform: scale(0.94); }
+.story-arrow[aria-disabled="true"] { opacity: 0.32; cursor: default; }
+.story-arrow.is-next[aria-disabled="true"] { background: var(--bg-alt); color: var(--text); }
 @media (max-width: 860px) {
   .story-grid { grid-template-columns: 1fr; }
   .story-figure { position: static; order: -1; max-width: 30rem; }
@@ -910,7 +968,9 @@ html.story-pinned .site-header, html.story-pinned .site-nav { touch-action: none
   .story.is-live .story-grid { padding-bottom: 0; }
   .story.is-live .story-steps, .story.is-live .story-step { position: static; display: block; opacity: 1; transform: none; }
   .story.is-live .story-step { margin-bottom: 1rem; }
-  .story-figure, .story.is-live .story-foot, .story-probe, .nav-ind { display: none !important; }
+  .story.is-swipe .story-steps { display: block; overflow: visible; }
+  .story.is-swipe .story-step { padding: 0; margin-bottom: 1rem; }
+  .story-figure, .story .story-foot, .story-probe, .nav-ind { display: none !important; }
   a { text-decoration: none; color: inherit; }
   h2, h3, .section-head { break-after: avoid; }
   .cap, .approach li, .work, .datatable > div, .contact-aside .note, .person { break-inside: avoid; }

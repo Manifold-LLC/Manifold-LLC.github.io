@@ -4,6 +4,13 @@ Notable changes to manifold-llc.com. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Fixed (the lesson on phones)
+- On iPhones the lesson stayed on its first step while the page scrolled behind it, unless each swipe was made slowly from a standstill. The phone version took each swipe over from the browser, and Safari on iOS does not let a page do that while a flick is still gliding.
+- On touch screens the lesson is now a row that is swiped sideways: the drawing, with the text for one step under it. One swipe is one step, however hard, and it is the browser's own paging that enforces it. A swipe anywhere on the lesson works, on the drawing as well as the text, and the drawing turns with the finger. Two arrow buttons under the drawing do the same, beside the progress marks.
+- Scrolling up and down is left entirely to the browser, on the lesson and everywhere else. The lesson no longer pins to the screen on a phone, so it takes one screen of scrolling to pass where it took six.
+- With a mouse or trackpad the lesson is unchanged: it pins and follows the scroll.
+- The capability statement and the overview are unchanged.
+
 ### Changed (a shorter hero, nothing said twice, one picture of the work)
 - Hero: one sentence under the headline, then the button and the overview link, then three facts (Location, Delivery, Clearances) in the same column, beside the drawing. The other three sentences of the opening paragraph are in About Manifold, word for word, under "We started the firm for a simple reason...".
 - Said once where it was said two or three times: "Reach us" under the hero, the Location row beside the contact form (with its "Eastern time" note) and the footer line about the form service are gone. The email address is still in the contact section, the company data and the footer; the location is still under the hero, in the company data and in the footer; the fine print under the form still names Web3Forms.

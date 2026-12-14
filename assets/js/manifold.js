@@ -1,6 +1,7 @@
 /* Manifold LLC - the surface, drawn live. In the hero it is an object to pick up and
-   turn. In "Why the name Manifold?" the same surface follows the scroll position
-   through a short lesson, one step to a swipe on a touch screen. No dependencies. */
+   turn. In "Why the name Manifold?" the same surface follows a short lesson: down the
+   page with a mouse or trackpad, and sideways, one step to a swipe, on a touch screen.
+   No dependencies. */
 (function () {
   "use strict";
   if (!window.HTMLCanvasElement || !window.requestAnimationFrame) return;
@@ -308,6 +309,7 @@
     var S = Surface(stage);
     S.canvas.setAttribute("role", "img");
     S.canvas.setAttribute("aria-label", "Wire-grid drawing of a curved surface that illustrates the text beside it.");
+    var track = sec.querySelector(".story-steps"), foot = sec.querySelector(".story-foot .wrap");
     var dots = sec.querySelector(".story-dots"), marks = [];
     if (dots) steps.forEach(function () { var m = document.createElement("span"); dots.appendChild(m); marks.push(m); });
     // The height of the screen with the browser's bars showing. Unlike innerHeight it does
@@ -315,13 +317,27 @@
     var probe = document.createElement("div"); probe.className = "story-probe"; sec.appendChild(probe);
     var coarse = window.matchMedia ? window.matchMedia("(hover: none) and (pointer: coarse)") : null;
 
-    var live = false, paged = false, pinned = false, p = N - 1, riseC = 1, active = -1, visible = false, running = false, last = 0, drawnP = -1, drawnRise = -1, fresh = true;
-    // The step on show always follows where the page is scrolled to. Two things keep a
-    // finger from running through several steps at once. While the block is pinned on a
-    // touch screen a swipe does not scroll the page: it moves it straight to the next
-    // step (turn). Any other touch scroll, or a jump from a link, is "held": the step on
-    // show stays between lo and hi until the page rests, and the page is then put on it.
-    var held = false, lo = 0, hi = N - 1, fingers = 0, lastY = -1, moved = 0, swipe = null;
+    // Two ways to run the lesson, and in both the step on show is read from where the
+    // browser has scrolled to, never kept separately and never forced.
+    //   live:  mouse or trackpad. The section is several screens tall, its content pins,
+    //          and the scroll position down the page picks the step.
+    //   swipe: touch screens. The steps are a row that scrolls sideways and stops on each
+    //          one (CSS scroll snapping), and that row's position picks the step. The
+    //          page's own up-and-down scrolling is left entirely to the browser: taking a
+    //          swipe over from it does not work in Safari on iOS, which sends a page no
+    //          touch events while a flick is still gliding.
+    var state = "", live = false, swipe = false, p = N - 1, riseC = 1, active = -1, visible = false, running = false, last = 0, drawnP = -1, drawnRise = -1, fresh = true;
+    // A link that jumps to another section is "held": the lesson keeps still while the page passes through it.
+    var held = false, lastY = -1, moved = 0, wide = 0;
+    function arrow(label, dir) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "story-arrow" + (dir > 0 ? " is-next" : ""); b.setAttribute("aria-label", label);
+      b.addEventListener("click", function () { if (swipe) go(active + dir); });
+      return b;
+    }
+    var nav = document.createElement("div"), back = arrow("Previous step", -1), on = arrow("Next step", 1);
+    nav.className = "story-nav"; nav.appendChild(back); nav.appendChild(on);
+    if (foot) foot.appendChild(nav);
     function camera() {
       var i = Math.min(N - 2, Math.floor(p)), f = p - i, a = CAM[i], b = CAM[i + 1];
       S.azim = mix(a.a, b.a, f);
@@ -333,43 +349,50 @@
       if (i === active) return; active = i;
       steps.forEach(function (s, k) { s.classList.toggle("is-active", k === i); s.classList.toggle("is-before", k < i); });
       marks.forEach(function (m, k) { m.classList.toggle("is-on", k === i); m.classList.toggle("is-past", k < i); });
+      back.setAttribute("aria-disabled", i <= 0 ? "true" : "false"); on.setAttribute("aria-disabled", i >= N - 1 ? "true" : "false");
     }
-    function setPinned(on) { if (on !== pinned) { pinned = on; root.classList.toggle("story-pinned", on); } }
-    function mode() { // pinned and scroll-driven when there is room and motion is welcome; otherwise a plain list beside the finished drawing
-      var want = !reduced && (probe.offsetHeight || window.innerHeight) >= 560, touchy = want && !!coarse && coarse.matches;
-      if (touchy !== paged) { paged = touchy; sec.classList.toggle("is-paged", paged); }
-      if (want === live) return;
-      live = want; sec.classList.toggle("is-live", live);
-      held = false; fresh = true; swipe = null; setPinned(false);
-      if (live) { p = 0; riseC = 0; active = -1; drawnP = -1; kick(); }
+    function go(k) { // swipe: bring step k to the front
+      var x = clamp(k, 0, N - 1) * track.clientWidth;
+      try { track.scrollTo({ left: x, top: 0, behavior: "smooth" }); } catch (e) { track.scrollLeft = x; }
+      kick();
+    }
+    function mode() {
+      var touchy = !reduced && !!coarse && coarse.matches;
+      var want = reduced ? "" : touchy ? "swipe" : (probe.offsetHeight || window.innerHeight) >= 560 ? "live" : ""; // otherwise a plain list beside the finished drawing
+      if (want === state) { // a turned or resized screen keeps its step
+        if (swipe && track.clientWidth !== wide) { wide = track.clientWidth; track.scrollLeft = Math.max(0, active) * wide; }
+        return;
+      }
+      state = want; live = want === "live"; swipe = want === "swipe";
+      sec.classList.toggle("is-live", live); sec.classList.toggle("is-swipe", swipe);
+      held = false; fresh = true; track.scrollLeft = 0; wide = track.clientWidth;
+      if (state) { p = 0; riseC = 0; active = -1; drawnP = -1; S.size(); kick(); }
       else { p = N - 1; riseC = 1; active = -1; steps.forEach(function (s) { s.classList.remove("is-active", "is-before"); }); camera(); S.rise = 1; S.size(); }
     }
-    function at(k) { var r = sec.getBoundingClientRect(); return window.pageYOffset + r.top + Math.max(1, r.height - pin.offsetHeight) * k / (N - 1); } // where the page sits for step k
-    function jump(y) { // at once, whatever smooth scrolling the page asks for elsewhere
-      try { window.scrollTo({ left: 0, top: y, behavior: "instant" }); }
-      catch (e) { root.style.scrollBehavior = "auto"; window.scrollTo(0, y); root.style.scrollBehavior = ""; }
-    }
+    function at(k) { var r = sec.getBoundingClientRect(); return window.pageYOffset + r.top + Math.max(1, r.height - pin.offsetHeight) * k / (N - 1); } // live: where the page sits for step k
     function frame(now) {
       running = false;
-      if (!live) return;
+      if (!state) return;
       var dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016); last = now;
-      var r = sec.getBoundingClientRect(), ph = pin.offsetHeight, span = Math.max(1, r.height - ph);
-      var raw = clamp(-r.top / span, 0, 1) * (N - 1), enter = clamp(1 - r.top / ph, 0, 1);
-      var onPin = r.top <= 1 && r.bottom >= ph - 1, zoomed = !!window.visualViewport && window.visualViewport.scale > 1.01;
-      setPinned(paged && onPin && !zoomed);
-      var y = window.pageYOffset; if (y !== lastY) { lastY = y; moved = now; }
-      if (held) {
-        if (!fingers && now - moved > 160) { // the page has come to rest
-          held = false;
-          // If it ran on past the step on show, bring it back to that step. The block is pinned, so nothing on screen moves.
-          if (onPin && active >= 0 && !zoomed && Math.abs(at(active) - y) > 2) { jump(at(active)); raw = active; }
-          else if (!onPin) fresh = true;
-        } else raw = clamp(raw, lo, hi);
+      var raw, enter, i, target;
+      if (swipe) {
+        var fr = stage.getBoundingClientRect();
+        raw = clamp(track.scrollLeft / Math.max(1, track.clientWidth), 0, N - 1);
+        enter = clamp((window.innerHeight - fr.top) / Math.max(1, fr.height), 0, 1); // how far the drawing has come up onto the screen
+        i = Math.min(N - 2, Math.floor(raw)); target = i + smooth(clamp((raw - i - 0.08) / 0.84, 0, 1)); // the drawing turns with the finger
+      } else {
+        var r = sec.getBoundingClientRect(), ph = pin.offsetHeight, span = Math.max(1, r.height - ph);
+        raw = clamp(-r.top / span, 0, 1) * (N - 1); enter = clamp(1 - r.top / ph, 0, 1);
+        var y = window.pageYOffset; if (y !== lastY) { lastY = y; moved = now; }
+        if (held) {
+          if (now - moved > 160) { held = false; fresh = true; } // the page has come to rest
+          else raw = active;
+        }
+        // Each step holds for a while, then the drawing moves on to the next.
+        i = Math.min(N - 2, Math.floor(raw)); target = i + smooth(clamp((raw - i - 0.22) / 0.56, 0, 1));
       }
       show(Math.round(raw));
-      // Each step holds for a while, then the drawing moves on to the next.
-      var i = Math.min(N - 2, Math.floor(raw)), target = i + smooth(clamp((raw - i - 0.22) / 0.56, 0, 1));
-      if (fresh) { p = target; fresh = false; } else p += (target - p) * (1 - Math.exp(-dt * 6.5));
+      if (fresh) { p = target; fresh = false; } else p += (target - p) * (1 - Math.exp(-dt * (swipe ? 12 : 6.5)));
       riseC += (smooth(clamp((enter - 0.3) / 0.6, 0, 1)) - riseC) * (1 - Math.exp(-dt * 6));
       if (Math.abs(p - drawnP) > 0.0004 || Math.abs(riseC - drawnRise) > 0.0004) { // nothing is drawn while the page is still
         drawnP = p; drawnRise = riseC;
@@ -378,61 +401,16 @@
       if (visible) kick();
     }
     function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
-    function hold(a, b) { lo = clamp(a, 0, N - 1); hi = clamp(b, 0, N - 1); held = true; moved = window.performance.now(); kick(); }
-    function touch(e) {
-      fingers = e.touches ? e.touches.length : 0;
-      if (!live) return;
-      if (e.type !== "touchstart") { moved = window.performance.now(); return; }
-      var r = sec.getBoundingClientRect(), ph = pin.offsetHeight;
-      if (r.top > ph * 0.3) hold(0, 0);                      // on the way down into the lesson: it opens on its first step
-      else if (r.bottom < ph * 0.7) hold(N - 1, N - 1);      // on the way back up into it: on its last
-      else hold(active - 1, active + 1);
-    }
-    ["touchstart", "touchend", "touchcancel"].forEach(function (t) { window.addEventListener(t, touch, { passive: true }); });
-    // A swipe while the block is pinned turns one step, whatever its length or speed. Past the
-    // last step, or back before the first, it carries the page out of the lesson.
-    function turn(dir) {
-      var k = active + dir, next = sec.nextElementSibling;
-      held = false;
-      if (k >= 0 && k < N) jump(at(k));
-      else if (k < 0) window.scrollTo({ left: 0, top: Math.max(0, at(0) - pin.offsetHeight * 0.72), behavior: "smooth" });
-      else if (next) next.scrollIntoView({ behavior: "smooth", block: "start" });
-      kick();
-    }
-    // The swipe is read from the touch itself. Its moves are cancelled, so the browser
-    // neither scrolls nor keeps any momentum from it (left alone, Chrome would treat the
-    // next tap as a tap to stop that momentum, and a link would need two taps).
-    function begin(e) {
-      var f = e.touches[0];
-      swipe = live && pinned && e.touches.length === 1 ? { x: f.clientX, y: f.clientY, axis: 0, done: false } : null;
-    }
-    function drag(e) {
-      if (!swipe) return;
-      if (e.touches.length !== 1) { swipe = null; return; }
-      var dx = e.touches[0].clientX - swipe.x, dy = e.touches[0].clientY - swipe.y, ax = Math.abs(dx), ay = Math.abs(dy);
-      if (ax + ay < 10) return;                     // a tap that trembles is still a tap, and is left alone
-      if (!swipe.axis) swipe.axis = ay >= ax ? 1 : 2;
-      if (swipe.axis === 2) return;                 // sideways is left to the browser: the row of links in the header scrolls that way on a phone
-      if (e.cancelable) e.preventDefault();
-      if (!swipe.done && ay >= 24) { swipe.done = true; turn(dy < 0 ? 1 : -1); } // one step to a swipe: the rest of this one changes nothing
-    }
-    function end() { swipe = null; }
-    [sec, document.querySelector(".site-header")].forEach(function (el) {
-      if (!el) return;
-      el.addEventListener("touchstart", begin, { passive: true });
-      el.addEventListener("touchmove", drag, { passive: false });
-      el.addEventListener("touchend", end, { passive: true });
-      el.addEventListener("touchcancel", end, { passive: true });
-    });
     // A link that jumps to another section carries the page straight through the lesson, which keeps still meanwhile.
     document.addEventListener("click", function (e) {
-      if (live && active >= 0 && e.target.closest && e.target.closest('a[href^="#"]')) { fingers = 0; hold(active, active); }
+      if (live && active >= 0 && e.target.closest && e.target.closest('a[href^="#"]')) { held = true; moved = window.performance.now(); kick(); }
     });
-    watch(sec, function (on) { visible = on; if (on) { last = 0; fresh = true; kick(); } }); // back in view: the drawing starts where it should be, without catching up
-    // A step that takes keyboard focus (the last one holds a link) is scrolled to, so focus is never on something out of sight.
+    watch(sec, function (seen) { visible = seen; if (seen) { last = 0; fresh = true; kick(); } }); // back in view: the drawing starts where it should be, without catching up
+    // A step that takes keyboard focus (the last one holds a link) is brought into view, so focus is never on something out of sight.
     sec.addEventListener("focusin", function (e) {
       var k = steps.indexOf(e.target.closest ? e.target.closest(".story-step") : null);
-      if (live && k >= 0 && k !== active) window.scrollTo(0, at(k));
+      if (k < 0 || k === active) return;
+      if (live) window.scrollTo(0, at(k)); else if (swipe) { track.scrollLeft = k * track.clientWidth; kick(); }
     });
     window.addEventListener("resize", mode);
     if (coarse && coarse.addEventListener) coarse.addEventListener("change", mode);
