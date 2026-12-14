@@ -26,7 +26,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
   <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=024c022930">
+  <link rel="stylesheet" href="assets/css/site.css?v=3616b900f2">
 
   <script type="application/ld+json">
   {
@@ -273,6 +273,7 @@
 
       <ol class="work-list" data-reveal>
         <li class="work" id="dark-vessels">
+          <div class="work-art" data-art="dark" role="img" aria-label="Animated drawing: a ship's position reports stop, a later satellite pass sees several unidentified ships, and one of them is linked back to the track."></div>
           <p class="eyebrow">Research &middot; Maritime &middot; Unpublished draft</p>
           <h3>Re-finding ships that switch off AIS</h3>
           <p class="work-sum">A multi-sensor tracker that re-finds dark vessels from one satellite pass to the next, scored against AIS it never saw.</p>
@@ -289,6 +290,11 @@
           </details>
         </li>
         <li class="work" id="fastsar">
+          <div class="work-art work-photo">
+            <img src="assets/img/fastsar-card.jpg" width="800" height="450" loading="lazy" alt="">
+            <img src="assets/img/fastsar-card.jpg" width="800" height="450" loading="lazy" alt="Radar image formed by FastSAR: the locks and channel of the Panama Canal's Pacific entrance, a ship under way and a marina.">
+            <span class="work-credit">SAR data &copy; 2023 Umbra Lab, Inc., CC BY 4.0</span>
+          </div>
           <p class="eyebrow">Research &middot; Radar &middot; Open source</p>
           <h3>FastSAR: radar image formation on CPUs, GPUs and TPUs</h3>
           <p class="work-sum">An open-source library that forms radar images faster than every open-source implementation tested, at equal or better accuracy.</p>
@@ -310,6 +316,7 @@
           </details>
         </li>
         <li class="work" id="vessel-model">
+          <div class="work-art" data-art="forecast" role="img" aria-label="Animated drawing: a vessel's track on a map grid, and ahead of it a shaded forecast that spreads and splits the further ahead it looks."></div>
           <p class="eyebrow">Research &middot; Vessel movement &middot; Under review</p>
           <h3>A foundation model for where vessels go</h3>
           <p class="work-sum">One model, pretrained on public AIS traffic, that forecasts where a vessel will be as a probability map.</p>
@@ -326,6 +333,7 @@
           </details>
         </li>
         <li class="work" id="uarc-rag">
+          <div class="work-art" data-art="enclave" role="img" aria-label="Animated drawing: inside a boundary marked controlled network, a question is answered from passages marked in a stack of documents."></div>
           <p class="eyebrow">Delivery &middot; Generative AI</p>
           <h3>Generative AI for CUI at a Navy UARC</h3>
           <p class="work-sum">A language-model assistant over Controlled Unclassified Information, delivered to production on Amazon Bedrock in an Impact Level 4 AWS GovCloud environment.</p>
@@ -342,6 +350,7 @@
           </details>
         </li>
         <li class="work" id="geo-fm">
+          <div class="work-art" data-art="tasks" role="img" aria-label="Animated drawing: one overhead scene in which the buildings, then the roads, then the water are picked out, and then all three together."></div>
           <p class="eyebrow">Delivery &middot; Foundation models</p>
           <h3>Geospatial foundation models</h3>
           <p class="work-sum">Architects for a customer's foundation-model effort over overhead data, working directly with Google and NVIDIA engineering teams.</p>
@@ -358,6 +367,7 @@
           </details>
         </li>
         <li class="work" id="ic-acquisition">
+          <div class="work-art" data-art="review" role="img" aria-label="Animated drawing: three proposals scored one after another against technical, past performance, schedule and cost, and one outlined."></div>
           <p class="eyebrow">Experience &middot; Acquisition</p>
           <h3>A decade inside Intelligence Community acquisition</h3>
           <p class="work-sum">Nearly a decade supporting acquisition and R&amp;D programs: requirements, proposal and BAA evaluation, training, and advice to senior leadership.</p>
@@ -560,7 +570,8 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=1d09427ecf" defer></script>
+<script src="assets/js/site.js?v=dfaa34d757" defer></script>
+<script src="assets/js/work-art.js?v=60df71c799" defer></script>
 <script src="assets/js/manifold.js?v=a128d2afad" defer></script>
 </body>
 </html>

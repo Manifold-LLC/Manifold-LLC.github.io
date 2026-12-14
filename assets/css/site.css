@@ -577,6 +577,27 @@ html.has-casenote { overflow: hidden; }
 .work-more summary:hover, .person-more summary:hover { color: var(--brand); }
 .work-more dl { margin-top: 1.1rem; animation: wf-open 0.35s ease; }
 /* A picture in a case note. The file is fetched only when the note is opened. */
+/* Each card opens with a picture: a drawing made by work-art.js, or a photograph.
+   Without JavaScript the drawings are absent and their frames are not shown. */
+.work-art { position: relative; margin: 0 0 1.25rem; border-radius: 12px; overflow: hidden; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line-soft); }
+.work-art::before { content: ""; display: block; padding-top: 56.25%; }
+.work-art:empty { display: none; }
+.work-art canvas, .work-art img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; }
+.work-art img { object-fit: cover; }
+/* The radar image forms from left to right over a blurred copy of itself, holds, and starts again. */
+.work-photo { background: #2a2c2f; box-shadow: none; }
+.work-photo img:first-child { filter: blur(4px) brightness(0.88); transform: scale(1.06); }
+.work-photo img + img { animation: sar-form 11s cubic-bezier(0.4, 0, 0.3, 1) infinite; }
+.work-photo::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: rgba(255, 255, 255, 0.75); opacity: 0; animation: sar-edge 11s cubic-bezier(0.4, 0, 0.3, 1) infinite; }
+.work-credit { position: absolute; left: 0.7rem; right: 0.7rem; bottom: 0.5rem; font-size: 0.8125rem; line-height: 1.3; color: rgba(255, 255, 255, 0.82); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
+@keyframes sar-form {
+  0% { -webkit-clip-path: inset(0 100% 0 0); clip-path: inset(0 100% 0 0); opacity: 1; }
+  30%, 93% { -webkit-clip-path: inset(0 0 0 0); clip-path: inset(0 0 0 0); opacity: 1; }
+  100% { -webkit-clip-path: inset(0 0 0 0); clip-path: inset(0 0 0 0); opacity: 0; }
+}
+@keyframes sar-edge { 0% { left: 0; opacity: 1; } 29% { left: 100%; opacity: 1; } 30%, 100% { left: 100%; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .work-photo img + img { animation: none; } .work-photo::after { display: none; } }
+.casenote .work-art { margin: 1.75rem 0 0; }
 .work-figure { margin: 1.1rem 0 0; }
 .work-figure img { width: 100%; height: auto; border-radius: 12px; background: var(--bg-alt); }
 .work-figure figcaption { margin-top: 0.6rem; font-size: 0.8125rem; line-height: 1.5; color: var(--text-3); }
@@ -970,7 +991,7 @@ html.has-casenote { overflow: hidden; }
   .story.is-live .story-step { margin-bottom: 1rem; }
   .story.is-swipe .story-steps { display: block; overflow: visible; }
   .story.is-swipe .story-step { padding: 0; margin-bottom: 1rem; }
-  .story-figure, .story .story-foot, .story-probe, .nav-ind { display: none !important; }
+  .story-figure, .story .story-foot, .story-probe, .nav-ind, .work-art { display: none !important; }
   a { text-decoration: none; color: inherit; }
   h2, h3, .section-head { break-after: avoid; }
   .cap, .approach li, .work, .datatable > div, .contact-aside .note, .person { break-inside: avoid; }

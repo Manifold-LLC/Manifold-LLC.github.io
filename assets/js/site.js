@@ -95,14 +95,20 @@
       sheetBody.textContent = "";
       var title = document.createElement("h2");
       title.id = "casenote-title"; title.textContent = card.querySelector("h3").textContent;
-      [card.querySelector(".eyebrow"), title, card.querySelector(".work-sum"), card.querySelector(".work-links"), card.querySelector(".work-more figure"), card.querySelector(".work-more dl")].forEach(function (part) {
-        if (part) sheetBody.appendChild(part === title ? part : part.cloneNode(true));
+      var art = card.querySelector(".work-art[data-art]"), plate = null; // the card's drawing, larger, with its own canvas
+      if (art) {
+        plate = document.createElement("div"); plate.className = "work-art";
+        ["data-art", "role", "aria-label"].forEach(function (a) { plate.setAttribute(a, art.getAttribute(a)); });
+      }
+      [card.querySelector(".eyebrow"), title, card.querySelector(".work-sum"), card.querySelector(".work-links"), plate, card.querySelector(".work-more figure"), card.querySelector(".work-more dl")].forEach(function (part) {
+        if (part) sheetBody.appendChild(part === title || part === plate ? part : part.cloneNode(true));
       });
       var bar = window.innerWidth - root.clientWidth; // keep the page from shifting when its scrollbar goes
       if (bar > 0) document.body.style.paddingRight = bar + "px";
       root.classList.add("has-casenote");
       sheet.classList.remove("is-closing");
       sheet.showModal(); sheet.focus(); sheet.scrollTop = 0; // focus on the sheet itself, so opening it by mouse or touch draws no ring on Close
+      if (plate && window.manifoldArt) window.manifoldArt(plate);
     };
     var closeSheet = function () {
       if (!sheet.open || closing) return;
