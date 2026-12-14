@@ -387,7 +387,9 @@ html.has-casenote { overflow: hidden; }
 
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: 1fr; }
-  .hero-figure { max-width: 420px; margin-top: 0.5rem; }
+  /* In one column the drawing would be a block of its own between the buttons and the
+     lesson, which shows the same surface straight after. It is left out there. */
+  .hero-figure { display: none; }
 }
 
 /* Facts strip */
@@ -725,11 +727,6 @@ html.has-casenote { overflow: hidden; }
 .simple h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); line-height: 1.08; letter-spacing: -0.01em; margin: 0.6rem 0 1rem; text-wrap: balance; }
 .simple p { color: var(--text-2); max-width: 36em; }
 .simple p a { color: var(--accent); }
-
-/* ---------- The hint over the hero drawing (built by manifold.js) ---------- */
-.manifold-hint { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.6rem; font-size: 0.85rem; font-weight: 500; line-height: 1.4; color: var(--text-3); transition: opacity 0.5s ease; }
-.manifold-hint svg { width: 1rem; height: 1rem; color: var(--accent); flex: none; }
-.manifold-hint.is-done { opacity: 0.35; }
 
 /* ---------- Why the name Manifold? ----------
    Without JavaScript, with reduced motion, or on a very short screen this is a plain
